@@ -11,6 +11,7 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/target/SuryaFishAdda.jar app.jar
 # Render gives the port in $PORT; the app reads FISHADDA_PORT. Small heap for the free 512 MB instance.
-ENV JAVA_OPTS="-Xmx320m -XX:+UseSerialGC"
+# TieredStopAtLevel=1: far less JIT work on the free instance's tiny CPU; Xss small to save memory
+ENV JAVA_OPTS="-Xmx340m -Xss512k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:CICompilerCount=1"
 EXPOSE 8093
 CMD ["sh", "-c", "FISHADDA_PORT=${PORT:-8093} exec java $JAVA_OPTS -jar app.jar"]

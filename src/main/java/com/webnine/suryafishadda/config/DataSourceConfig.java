@@ -34,6 +34,9 @@ public class DataSourceConfig {
             ds.setJdbcUrl(aiven.url());
             ds.setUsername(db.aivenUser());
             ds.setPassword(db.aivenPassword());
+            // V8.2: a cloud query that never answers must fail (and be logged) instead of freezing the start-up for ever (Render: "no open ports detected")
+            ds.addDataSourceProperty("connectTimeout", "15000");
+            ds.addDataSourceProperty("socketTimeout", "90000");
             log.info("Database: Aiven MySQL (cloud)");
         } else {
             new File("data").mkdirs();
