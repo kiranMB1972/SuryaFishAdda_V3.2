@@ -1,0 +1,8 @@
+target
+data
+logs
+reports
+frontend/node_modules
+.idea
+*.bat
+*.pdf

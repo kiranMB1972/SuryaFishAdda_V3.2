@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { wouldBeSilent, displayOptions, mixPlan, needsMixer, MIC_CONSTRAINTS } from './plan.js';
+import { voicesMissing, wouldBeSilent, displayOptions, mixPlan, needsMixer, MIC_CONSTRAINTS } from './plan.js';
 
 test('the share window opens on Entire screen and asks for the computer sound (that is where Edge voices are)', () => {
   const o = displayOptions();
@@ -31,4 +31,12 @@ test2('V8.1: no system sound and no microphone = would be silent (not recorded);
   assert2.equal(wouldBeSilent(false, false), true);
   assert2.equal(wouldBeSilent(true, false), false);
   assert2.equal(wouldBeSilent(false, true), false);
+});
+
+test('V8.2: a tab or window share without a microphone has no narration voices (refused); the whole screen, or a microphone, is fine', () => {
+  assert.equal(voicesMissing('browser', false), true);
+  assert.equal(voicesMissing('window', false), true);
+  assert.equal(voicesMissing('monitor', false), false);
+  assert.equal(voicesMissing('browser', true), false);
+  assert.equal(voicesMissing(undefined, false), false);
 });

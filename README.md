@@ -5,6 +5,12 @@
 Online and at-the-hotel ordering for **Surya Fish Adda**, Kollegala, Chamarajanagara District, Karnataka. Fish menu only, 6 AM to 10 PM, voice ordering in 8 languages.
 Built by WebNine Technology, Kollegal.
 
+## V8.2 (Dec 19 2026)
+- **Welcome starts at once:** the spoken "Switching to X." (Sobhana) is no longer played before the welcome; it caused the 1-second Malayalam-sounding voice and the 3-5 s wait on every tap. Speech files unchanged.
+- **Recording:** a browser TAB / WINDOW share (no microphone) is refused at once - narration voices are only in an "Entire screen" + "Share with system audio" share.
+- **Phones:** one voice warning at a time instead of a stack of three. A phone with no voice data installed cannot speak: Settings > Text-to-speech > Speech Services by Google > install voice data (English India, Tamil, Malayalam ...).
+- **Render:** start-up watchdog (STARTUP-WATCH in the log), cloud DB timeouts, lighter Java options in the Dockerfile.
+
 ## What is new in V8.1 (Dec 19 2026)
 - **Games window = live online races only.** The built-in (JavaScript) games are no longer offered: 3 car + 3 bike real 3D races on CrazyGames (safe-listed https hosts only, own HD engine sound). Esc / Back / closing the race window returns to 8093. Edit `RACES` in `features/games/onlineRace.js` to change a race. There is no free public Xbox / official F1 web endpoint (Xbox Cloud Gaming needs a paid Microsoft subscription), so none is called.
 - **Recording** (Record button -> the browser's own share window -> MP4 saved on this PC): a share with NO sound is refused at once with the exact switch to turn on. Voices are only recorded with "Entire screen" + "Share with system audio" ON (same as every screen recorder website: the browser owns that window).

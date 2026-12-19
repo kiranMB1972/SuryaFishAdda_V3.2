@@ -40,3 +40,11 @@ export const MIC_CONSTRAINTS = { audio: { echoCancellation: false, noiseSuppress
  */
 export const wouldBeSilent = (hasDisplayAudio, hasMic) => !hasDisplayAudio && !hasMic;
 export const SILENT_SHARE_TEXT = 'Not recorded: "Share with system audio" was OFF, so the video would have no sound. Press Record again and switch ON "Share with system audio" (Entire screen) before pressing Share.';
+
+/**
+ * V8.2: the narration voices are NOT part of a shared tab's or window's sound (only an "Entire screen" + "Share with system audio" share carries them, or a microphone
+ * that hears the speakers). With no microphone, a tab / window share gives a video with clicks only - so it is refused at once, with the exact steps.
+ * surface = 'monitor' | 'browser' | 'window' | undefined (older browsers do not say: trusted).
+ */
+export const voicesMissing = (surface, hasMic) => !hasMic && (surface === 'browser' || surface === 'window');
+export const NO_VOICES_TEXT = 'Not recorded: a browser tab or window cannot carry the narration voices. Press Record again, choose "Entire screen" and switch ON "Share with system audio", then Share.';

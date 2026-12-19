@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { watchHardware, stickers } from './hardware.js';
+import { senseDevice } from '../device-sense/deviceSense.js';
 import '../mic-ready/no-mic.css';
 
 /** V8.0: corner notes about the PC's sound hardware - speaker first, microphone optional. A note flashes for 8 s, then stays steady and calm;
@@ -10,7 +11,9 @@ export default function HardwareSticker() {
   useEffect(() => watchHardware(setHw), []);
   useEffect(() => { setFlash(true); const t = setTimeout(() => setFlash(false), 8000); return () => clearTimeout(t); }, [hw.speaker, hw.mic]);
   useEffect(() => { let t; const on = () => { setFlash(true); clearTimeout(t); t = setTimeout(() => setFlash(false), 8000); }; window.addEventListener('fishadda:mic-nudge', on); return () => { window.removeEventListener('fishadda:mic-nudge', on); clearTimeout(t); }; }, []);
-  const list = stickers(hw.speaker, hw.mic);
+  // V8.1: phones / tablets always have a speaker, and their browsers often do not list audio outputs - never a false "no speaker" there
+  let handheld = false; try { handheld = !!(senseDevice() || {}).handheld; } catch (e) { handheld = false; }
+  const list = stickers(handheld ? 'unknown' : hw.speaker, hw.mic);
   if (!list.length) return null;
   return (
     <div className="hw-stack" role="status" aria-live="polite">

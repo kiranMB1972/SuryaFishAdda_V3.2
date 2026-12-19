@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { info as note, warn, error as fail, dismiss, setRecording } from '../lib/notify.js';
-import { displayOptions, mixPlan, needsMixer, MIC_CONSTRAINTS, wouldBeSilent, SILENT_SHARE_TEXT } from '../features/rec-voice/plan.js';   // V3.0: the translator's voice in the recording
+import { displayOptions, mixPlan, needsMixer, MIC_CONSTRAINTS, wouldBeSilent, SILENT_SHARE_TEXT, voicesMissing, NO_VOICES_TEXT } from '../features/rec-voice/plan.js';   // V3.0: the translator's voice in the recording
 import '../features/rec-saved-hint/rec-saved-hint.css';                                              // V3.0: "where was it saved" hint
 import { watchSilence, wasSilent } from '../features/rec-voice/silence.js';                          // V7.3: tell when the recording has no sound
 import { isMuted } from '../features/narration-mute/state.js';                                         // V3.0: warn when the voice is muted
@@ -62,6 +62,11 @@ export default function Recorder({ L }) {
     const plan = mixPlan(surface, dAudio.length > 0);
     let mic = null;
     if (plan.useMic && navigator.mediaDevices.getUserMedia) { try { mic = await navigator.mediaDevices.getUserMedia(MIC_CONSTRAINTS); } catch (e) { mic = null; } }
+    if (voicesMissing(surface, !!mic)) {                                           // V8.2: tab / window share = no narration voices -> say so, do not save a voiceless video
+      screen.getTracks().forEach((t) => t.stop());
+      warn(NO_VOICES_TEXT, 20000, { lang: 'en', silent: true });
+      return;
+    }
     if (wouldBeSilent(dAudio.length > 0, !!mic)) {                                  // V8.1: never save a silent movie - say what to switch on, at once
       screen.getTracks().forEach((t) => t.stop());
       warn(SILENT_SHARE_TEXT, 20000, { lang: 'en', silent: true });

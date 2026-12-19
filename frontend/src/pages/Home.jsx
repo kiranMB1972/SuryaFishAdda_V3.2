@@ -75,7 +75,10 @@ export default function Home({ info, lang, setLang }) {
     // V7.1: "Switching to Tamil." (Sobhana, English), then the welcome.
     // V7.3: time-boxed. A voice that never starts (the owner's PC: online voices 'synthesis-failed') held the whole welcome - no text, no sound, no Tap button -
     // for 15 s per tap. Now the note gets 2.2 s at most; the welcome text and its own voice follow at once.
-    if (note && !isMuted()) { await Promise.race([speak(switchLine(note), 'en', { interrupt: true }), new Promise((r) => setTimeout(r, 2200))]); if (mine !== run.current) return; }
+    // V8.2 (owner, Dec 19 2026): every tap played Sobhana's Malayalam-sounding "Switching to X." for a second and the welcome then waited 3-5 s. The welcome in the
+    // chosen language IS the confirmation, so it now starts at once (the spoken note is not played any more; the old line is kept below for reference).
+    // if (note && !isMuted()) { await Promise.race([speak(switchLine(note), 'en', { interrupt: true }), new Promise((r) => setTimeout(r, 2200))]); if (mine !== run.current) return; }
+    void note;
     const v = await welcomeVoice(lang);
     if (mine !== run.current) return;
     ui('i', 'welcome-start', lang + ', voice ' + (v ? v.name : 'none (text only)'));          // V2.2 run-log

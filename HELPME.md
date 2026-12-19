@@ -193,6 +193,15 @@ Guaranteed dispatch (outbox + Camel, channels Twilio/MSG91/Fast2SMS/Android phon
 - **A slow PC:** the glow effect switches itself off after about 2 seconds of slow frames; the game keeps running.
 
 
+## Render (Docker) deploy
+Render needs `Dockerfile` at the ROOT of the GitHub repo (next to `pom.xml`). It is in this project: copy ALL files of the project root into the repo root (not the folder around them). Render then builds with Maven (front end is already built in `src/main/resources/static`), starts with the port Render gives ($PORT -> FISHADDA_PORT). Set the Aiven / Twilio values as Render environment variables, never in files.
+
+## V8.2 (Dec 19 2026)
+- **Welcome starts at once:** the spoken "Switching to X." (Sobhana) is no longer played before the welcome; it caused the 1-second Malayalam-sounding voice and the 3-5 s wait on every tap. Speech files unchanged.
+- **Recording:** a browser TAB / WINDOW share (no microphone) is refused at once - narration voices are only in an "Entire screen" + "Share with system audio" share.
+- **Phones:** one voice warning at a time instead of a stack of three. A phone with no voice data installed cannot speak: Settings > Text-to-speech > Speech Services by Google > install voice data (English India, Tamil, Malayalam ...).
+- **Render:** start-up watchdog (STARTUP-WATCH in the log), cloud DB timeouts, lighter Java options in the Dockerfile.
+
 ## V8.1 (Dec 19 2026)
 - **Games window = live online races only.** The built-in (JavaScript) games are no longer offered: 3 car + 3 bike real 3D races on CrazyGames (safe-listed https hosts only, own HD engine sound). Esc / Back / closing the race window returns to 8093. Edit `RACES` in `features/games/onlineRace.js` to change a race. There is no free public Xbox / official F1 web endpoint (Xbox Cloud Gaming needs a paid Microsoft subscription), so none is called.
 - **Recording** (Record button -> the browser's own share window -> MP4 saved on this PC): a share with NO sound is refused at once with the exact switch to turn on. Voices are only recorded with "Entire screen" + "Share with system audio" ON (same as every screen recorder website: the browser owns that window).

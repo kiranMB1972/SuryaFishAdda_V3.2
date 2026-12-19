@@ -110,6 +110,10 @@ Legend: ✅ done and tested here · 🧪 done, must be tested on the hotel PC / 
 71. (Dec 19 V8.1) Stop the built-in games; link only to live HD online F1 car / bike races - DONE (3 car + 3 bike). Xbox / official F1 free endpoint: does not exist (paid / account only) - explained.
 72. (Dec 19 V8.1) Simple audio+video record button saved locally as MP4 "like other websites" - same browser share API as every site; silent shares refused with instructions. Voices need Entire screen + system audio ON.
 
+73. (Dec 19 V8.2) 3-5 s delay + Malayalam-sounding blip on every language tap - FIXED (spoken switch note removed; welcome at once).
+74. (Dec 19 V8.2) Recording without voices on tab/window share - refused with steps; voices need Entire screen + system audio.
+75. (Dec 19 V8.2) Phone (Edge Android) silent - phone has no voice data installed (device setting); warnings now one at a time. OPEN: confirm after installing voice data.
+
 ## Open questions for the owner (🗣)
 0. **HD race sounds (only if the online races do not satisfy):** please attach the freesound #150338 / #41855 / #235261 WAVs and the Mixkit sports-bike WAVs (or allow cdn.freesound.org) - or choose a paid studio F1 / superbike library.
 1. **Voice on phones / tablets:** Edge on Android and iPhone cannot listen (no speech-to-text). Choose: (a) let phones use Chrome for voice (Chrome on Android listens with Google's service) · (b) the phone records the voice and the 8093 server turns it into words (Vosk or whisper.cpp: offline, but 50-150 MB of models and CPU on the server; whisper also tells WHICH language was spoken, even African ones) · (c) a React Native phone app (native speech recognition + TTS; separate project, APK sideload since Play Store is not paid).

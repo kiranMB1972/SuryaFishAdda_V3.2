@@ -42,7 +42,7 @@ import { shouldShow as showSwitch, messageFor as switchText, KEY as SWITCH_KEY }
 import MobileEdgeGate from './features/mobile-edge/MobileEdgeGate.jsx';   // V4: phones open the app in Microsoft Edge
 import { phoneTtsHint } from './features/mobile-edge/mobileEdge.js';      // V4
 import { langHint, langInfo } from './lib/i18n.js';
-import { warn, info as note, clear, setSpeaker, setPolicy, error as fail } from './lib/notify.js';
+import { warn, info as note, clear, setSpeaker, setPolicy, error as fail, dismiss } from './lib/notify.js';
 
 // Hash routes (#/order, #/kitchen ...) - no server routing needed, works on any old browser.
 function useRoute() {
@@ -57,7 +57,7 @@ function useRoute() {
 }
 export const go = (r) => { window.location.hash = '#' + r; };
 
-const APP_VERSION = '8.1.0';
+const APP_VERSION = '8.2.0';
 const ui = (k, a, d, ms) => { try { window.dispatchEvent(new CustomEvent('fishadda:log', { detail: { k, a, d, ms } })); } catch (e) { /* logging never breaks the page */ } };   // V2.2 run-log
 
 
@@ -106,7 +106,8 @@ export default function App() {
   voiceLang.current = isStaffRoute ? 'en' : lang;
   // V4: the phone's speech engine could not speak this language (its voice data is not on the phone yet): say once how to add it
   const troubleSaid = useRef({});
-  useEffect(() => { setVoiceTroubleHandler((l) => { if (troubleSaid.current[l]) return; troubleSaid.current[l] = true; warn(phoneTtsHint(langHint(l), navigator.userAgent), 20000, { lang: 'en', silent: true }); }); return () => setVoiceTroubleHandler(null); }, []);
+  const troubleId = useRef(null);   // V8.2: one phone-voice warning at a time, never a stack of three
+  useEffect(() => { setVoiceTroubleHandler((l) => { if (troubleSaid.current[l]) return; troubleSaid.current[l] = true; if (troubleId.current != null) dismiss(troubleId.current); troubleId.current = warn(phoneTtsHint(langHint(l), navigator.userAgent), 20000, { lang: 'en', silent: true }); }); return () => setVoiceTroubleHandler(null); }, []);
   useEffect(() => { setVoiceFallbackHandler((f) => { const msg = 'Voice ' + (f.from ? f.from.name : '') + ' did not start (' + f.code + '). Using ' + (f.to ? f.to.name : 'another voice') + '.';
     ui('w', 'voice-fallback', msg); }); return () => setVoiceFallbackHandler(null); }, []);   // V7.1/V8.0: a replaced voice is only noted in the run log - no panel over the customer's screen (any voice)
   // V1.3: after a language switch say (in the notice panel only) which voice will speak it on this PC
