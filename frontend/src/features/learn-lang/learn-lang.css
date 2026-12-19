@@ -1,0 +1,13 @@
+/* V3.1 Learn button + panel: sits in the header's free space; the panel opens below it. Light - nothing runs until opened. */
+.learn-wrap { position: relative; display: inline-block; }
+.learn-btn { font: inherit; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; border: 1px solid #8a5a00;
+  background: linear-gradient(180deg, #fff2b8, #f1c232 55%, #c98f00); color: #3a2600; box-shadow: 0 2px 0 #8a5a00, 0 3px 6px rgba(0,0,0,.35); }
+.learn-btn:active { transform: translateY(2px); box-shadow: 0 0 0 #8a5a00; }
+.learn-panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; width: 392px; max-width: 94vw; padding: 10px;
+  border-radius: 12px; background: rgba(255,255,255,.96); color: #222; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.learn-row { display: flex; gap: 6px; margin-bottom: 8px; }
+.learn-row select { flex: 1 1 0; min-width: 0; padding: 4px; }
+.learn-x { border: 0; background: #eee; border-radius: 6px; cursor: pointer; padding: 0 8px; }
+.learn-player { display: block; border: 0; border-radius: 8px; background: #000; max-width: 100%; }
+.learn-note { margin: 6px 0 0; font-size: .85em; color: #555; }
+.learn-go { display: block; margin: 8px 0 4px; text-align: center; text-decoration: none; padding: 10px 12px; }

@@ -1,0 +1,7 @@
+/* Feature: process-log */
+.plog-tbl { font-size: 0.85rem; }
+.plog-tbl td { vertical-align: top; }
+.plog-detail { word-break: break-word; }
+.plog-tbl .pl-error td { background: #fff3f2; color: #7a1610; font-weight: 700; }
+.plog-tbl .pl-warn td { background: #fff8ea; }
+.plog .row.wrap { justify-content: space-between; align-items: flex-end; }

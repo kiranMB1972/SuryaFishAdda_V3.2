@@ -1,0 +1,60 @@
+/* Feature: lang-sticker (V2.4) - the "Choose your language" board becomes a colourful 3D STICKER stuck on the aquarium glass.
+   Owner (Dec 10 2026): "make it appear as a colourful 3D sticker over the aquarium; minimise its current nailed-panel look".
+   So: no screws, no thick wooden frame. A glossy vinyl sticker with a white die-cut edge, tilted a little, lifted off the glass by a soft
+   shadow, a light gloss band, and a corner peeling up. Each language is its own colourful candy chip; the chosen one is gold.
+   CSS only (no images, no JavaScript): nothing for an old PC to compute. Loaded LAST in main.jsx, so it only overrides. */
+.home-lang { position: relative; isolation: isolate; border: 5px solid #fffdf6; border-radius: 26px; padding: 14px 16px 16px;
+  background: linear-gradient(135deg, #1fa2c9 0%, #6a3fd0 34%, #c2389c 66%, #f2833a 100%);
+  transform: rotate(-1.2deg); transform-origin: 60% 40%;
+  box-shadow: 0 0 0 1px rgba(60, 20, 90, 0.35),                 /* fine cut line round the white edge */
+    0 3px 2px rgba(0, 0, 0, 0.18), 0 14px 22px -6px rgba(0, 0, 0, 0.55), 10px 22px 34px -12px rgba(0, 0, 0, 0.5);   /* lifted off the glass */
+  transition: transform 0.35s ease; }
+.home-lang:hover { transform: rotate(-0.4deg) translateY(-2px); }
+/* gloss band across the vinyl (the old ::before screw becomes the light) */
+.home-lang::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 46%; width: auto; border-radius: 20px 20px 60% 60% / 20px 20px 22% 22%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.04)); box-shadow: none; pointer-events: none; }
+/* the corner peeling up (the old ::after screw becomes the curl) */
+.home-lang::after { content: ""; position: absolute; z-index: 2; right: -5px; bottom: -5px; top: auto; left: auto; width: 34px; height: 34px; border-radius: 0 0 22px 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0) 48%, #e9e4d8 50%, #ffffff 62%, #d9d2c2 100%);
+  box-shadow: -3px -3px 6px rgba(0, 0, 0, 0.28); pointer-events: none; }
+.home-lang-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.home-lang h2 { margin: 0; flex: 0 1 auto; font-size: 1.2rem; color: #ffffff; text-shadow: 0 1px 0 #3a0f63, 0 2px 0 #2a0848, 0 3px 6px rgba(0, 0, 0, 0.55); }
+.home-lang-head .welcome-speaker { margin-left: auto; }
+.home-lang .lang-grid { gap: 7px 8px; margin-bottom: 12px; }
+/* candy chips: one colour per language (glossy top, darker bottom edge = 3D) */
+.home-lang .lang { --c1: #ff7a59; --c2: #d43d2b; color: #fff; border: 1px solid rgba(255, 255, 255, 0.75); border-radius: 12px; min-height: 42px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 46%), linear-gradient(180deg, var(--c1), var(--c2));
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), 0 0 6px rgba(0, 0, 0, 0.35); font-weight: 800;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 0 rgba(0, 0, 0, 0.28), 0 6px 10px rgba(0, 0, 0, 0.28); }
+.home-lang .lang:nth-child(14n+1) { --c1: #ff8a3d; --c2: #d9480f; }
+.home-lang .lang:nth-child(14n+2) { --c1: #ff5c8a; --c2: #c2185b; }
+.home-lang .lang:nth-child(14n+3) { --c1: #ffc145; --c2: #e08600; }
+.home-lang .lang:nth-child(14n+4) { --c1: #3ddc97; --c2: #12865a; }
+.home-lang .lang:nth-child(14n+5) { --c1: #ff6b6b; --c2: #c92a2a; }
+.home-lang .lang:nth-child(14n+6) { --c1: #4dabf7; --c2: #1864ab; }
+.home-lang .lang:nth-child(14n+7) { --c1: #20c997; --c2: #087f5b; }
+.home-lang .lang:nth-child(14n+8) { --c1: #9775fa; --c2: #5f3dc4; }
+.home-lang .lang:nth-child(14n+9) { --c1: #f783ac; --c2: #a61e4d; }
+.home-lang .lang:nth-child(14n+10) { --c1: #66d9e8; --c2: #0b7285; }
+.home-lang .lang:nth-child(14n+11) { --c1: #a9e34b; --c2: #5c940d; }
+.home-lang .lang:nth-child(14n+12) { --c1: #ffa94d; --c2: #d9480f; }
+.home-lang .lang:nth-child(14n+13) { --c1: #748ffc; --c2: #364fc7; }
+.home-lang .lang:nth-child(14n+14) { --c1: #e599f7; --c2: #9c36b5; }
+.home-lang .lang:hover { filter: brightness(1.1) saturate(1.1); }
+.home-lang .lang:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 0 rgba(0, 0, 0, 0.28); }
+.home-lang .lang.on { background: var(--gold-grad); color: var(--gold-ink); border-color: #fff8dc; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow: var(--gold-edge), 0 0 0 3px rgba(255, 255, 255, 0.85), 0 0 18px rgba(255, 226, 122, 0.9); }
+.home-lang .cta { border: 2px solid #fffdf6; box-shadow: var(--gold-edge), 0 6px 12px rgba(0, 0, 0, 0.35); }
+@media (prefers-reduced-motion: reduce) { .home-lang, .home-lang:hover { transition: none; } }
+@media (max-width: 860px) { .home-lang { transform: none; } .home-lang:hover { transform: none; } }
+
+/* ---- V2.4 header: the Español / Français links left the header -> one line only, the gold bottom line sits higher ---- */
+.top { padding-top: 6px; padding-bottom: 6px; }
+.admin-col { display: inline-flex; align-items: center; }
+
+/* ---- V2.4 admin login: a visible way back for a novice ---- */
+.login .login-back { display: inline-block; margin-bottom: 6px; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.9rem; text-decoration: none;
+  color: var(--gold-ink); background: var(--gold-grad); border: 1px solid var(--gold-4); box-shadow: 0 2px 0 var(--gold-5); }
+.login .login-back:hover { filter: brightness(1.06); }
+.login .login-hint { margin: 10px 0 0; font-size: 0.9rem; text-align: center; color: #5a3a7a; }
+.login .login-hint a { color: #6a1fb0; font-weight: 800; }

@@ -1,0 +1,11 @@
+/* Feature: devotional-radio (V2.4) - the round radio icon beside the clock. V3.0: the player card became the slim bar (features/radio-bar). */
+.radio-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+  border: 2px solid var(--gold-3); background: radial-gradient(circle at 35% 30%, #6b2fa8, #2c0a4d); color: #fff1b8; box-shadow: 0 2px 0 var(--gold-5), 0 6px 10px rgba(0, 0, 0, 0.4); }
+.radio-btn svg { width: 22px; height: 22px; }
+.radio-onoff { font-size: 0.58rem; font-weight: 900; letter-spacing: 0.04em; }
+.radio-btn.on { background: var(--gold-grad); color: var(--gold-ink); animation: radioGlow 2s ease-in-out infinite; }
+@keyframes radioGlow { 50% { box-shadow: 0 2px 0 var(--gold-5), 0 0 16px 4px rgba(255, 215, 90, 0.75); } }
+/* V3.0: radio ON but MUTED -> red and glowing, so nobody forgets */
+.radio-btn.on.muted { background: radial-gradient(circle at 35% 30%, #ff8a80, #c62828 60%, #7f0000); color: #fff; border-color: #ffcdd2; animation: radioRedGlow 1.4s ease-in-out infinite; }
+@keyframes radioRedGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 60, 60, 0.0), 0 0 8px 2px rgba(255, 40, 40, 0.55); } 50% { box-shadow: 0 0 0 3px rgba(255, 90, 90, 0.35), 0 0 20px 6px rgba(255, 40, 40, 0.85); } }
+@media (prefers-reduced-motion: reduce) { .radio-btn.on, .radio-btn.on.muted { animation: none; } }

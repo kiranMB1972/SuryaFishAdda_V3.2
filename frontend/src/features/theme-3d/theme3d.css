@@ -1,0 +1,59 @@
+/* Feature: theme-3d (V2.0) - thin 3D text everywhere + the "Choose your language" board.
+   Depth rule: about 1-2 px, never more (a hair of thickness), so small text stays sharp on old screens.
+   Loaded AFTER styles.css: everything here only adds to the V1.x look; remove this one file to get the flat V1.x text back. */
+:root {
+  --ink-3d-dark: 0 1px 0 rgba(0, 0, 0, 0.55), 0 2px 0 rgba(0, 0, 0, 0.3), 0 3px 4px rgba(0, 0, 0, 0.25);   /* light text on purple */
+  --ink-3d-soft: 0 1px 0 rgba(0, 0, 0, 0.45);
+  --ink-3d-ivory: 0 1px 0 rgba(255, 255, 255, 0.95), 0 -1px 0 rgba(60, 20, 90, 0.12);                       /* dark text on ivory: engraved */
+  --gold-3d: drop-shadow(0 1px 0 #7a5803) drop-shadow(0 2px 0 #5f4402) drop-shadow(0 4px 5px rgba(0, 0, 0, 0.45));
+}
+
+/* ---- gold gradient titles: the layered drop-shadows give the letters a thin solid side ---- */
+.home-title { filter: var(--gold-3d); }
+.brand-name { filter: drop-shadow(0 1px 0 #7a5803) drop-shadow(0 2px 0 #5f4402) drop-shadow(0 3px 3px rgba(0, 0, 0, 0.4)); }
+.handoff h1 { text-shadow: var(--ink-3d-dark); }
+
+/* ---- light text on purple ---- */
+.welcome li { text-shadow: var(--ink-3d-soft); }
+.welcome li.welcome-first { text-shadow: var(--ink-3d-dark); }
+.home-address, .footer, .topnav a, .topnav .link, .brand-place, .staff h1, .kboard h2 { text-shadow: var(--ink-3d-soft); }
+.hours, .start-text { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
+.top-tools .share-btn, .top-tools .rec-btn { text-shadow: var(--ink-3d-soft); }
+
+/* ---- dark text on ivory cards: engraved ---- */
+.card h2, .card h3, .dish-name, .dish-price, .cl-name, .cl-amt, .sum-total, .chit-label, .mine-token, .tbl th, .tbl .tok, .payee-name, .payee-mobile, .pay-amount, .eod-result, .kcard-top b { text-shadow: var(--ink-3d-ivory); }
+.dish-name small, .muted, .cl-name small { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8); }
+.field > span { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85); }
+.chit-number { text-shadow: 0 1px 0 #fff, 0 2px 0 var(--gold-3), 0 3px 0 var(--gold-4), 0 7px 10px rgba(40, 0, 70, 0.32); }
+
+/* ---- buttons ---- */
+.cta, .stepper button, .lang.on, .chip.on, .tab.on, .tile.on { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65), 0 -1px 0 rgba(90, 60, 0, 0.18); }
+.cta.go, .small.go { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5); }
+.ghost, .small, .tile { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85); }
+
+/* ---- the "Choose your language" board: royal purple, thick gold-framed wooden-board look ---- */
+.home-lang { position: relative; z-index: 1; border: 3px solid var(--gold-3); border-radius: 20px; padding: 22px 20px 20px;
+  background: linear-gradient(155deg, rgba(110, 48, 168, 0.96) 0%, rgba(70, 20, 118, 0.97) 50%, rgba(40, 10, 74, 0.98) 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 236, 170, 0.4), inset 0 3px 12px rgba(255, 255, 255, 0.16), inset 0 -8px 18px rgba(0, 0, 0, 0.35),
+    0 2px 0 var(--gold-4), 0 4px 0 var(--gold-5), 0 6px 0 #4a3402, 0 8px 0 #2b1d00, 0 22px 36px rgba(0, 0, 0, 0.55); }
+.home-lang::before, .home-lang::after { content: ""; position: absolute; top: 9px; width: 10px; height: 10px; border-radius: 50%;           /* two board screws */
+  background: radial-gradient(circle at 35% 30%, #fff6d2, #a97c06 70%); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.6); }
+.home-lang::before { left: 12px; } .home-lang::after { right: 12px; }
+.home-lang h2 { color: var(--gold-1); font-size: 1.25rem; text-shadow: var(--ink-3d-dark); margin: 0 0 4px; }
+.home-lang .lang { background: linear-gradient(180deg, #fbf7ff 0%, #e6d8f6 100%); border: 1.5px solid #c8aee6; color: var(--purple-ink); text-shadow: 0 1px 0 #fff;
+  box-shadow: inset 0 1px 0 #fff, 0 3px 0 #9a78c4, 0 6px 10px rgba(0, 0, 0, 0.3); }
+.home-lang .lang:hover { filter: brightness(1.04); }
+.home-lang .lang:active { transform: translateY(2px); box-shadow: inset 0 1px 0 #fff, 0 1px 0 #9a78c4; }
+.home-lang .lang.on { background: var(--gold-grad); border-color: var(--gold-4); color: var(--gold-ink); box-shadow: var(--gold-edge); }
+
+/* ---- the first screen: the aquarium fills the whole home area; text and board float over the water ---- */
+.home { position: relative; min-height: 78vh; padding: 28px 24px; }
+.home-hero { position: relative; z-index: 1; padding: 18px 22px; border-radius: 20px;
+  background: linear-gradient(90deg, rgba(24, 4, 44, 0.78) 0%, rgba(24, 4, 44, 0.55) 65%, rgba(24, 4, 44, 0) 100%); }   /* soft backing so the swimming tags never crowd the title */
+.home-hero .welcome li, .home-hero .home-address { text-shadow: var(--ink-3d-dark); }
+.home-hero .hours { box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), 0 6px 12px rgba(0, 0, 0, 0.35); }
+@media (max-width: 860px) { .home { min-height: 0; padding: 18px 12px; } }
+
+/* header: name + Home icon side by side */
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-link { text-decoration: none; display: flex; align-items: baseline; gap: 10px; }

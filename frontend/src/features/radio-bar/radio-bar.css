@@ -1,0 +1,44 @@
+/* Feature: radio-bar (V3.0) - the slim one-line radio. Docked in the header slot (#radio-slot) or floating anywhere (Move handle).
+   About 40 px high (the V2.4 card was ~130 px). CSS only for the moving bits: nothing for an old PC to compute. */
+.radio-slot { display: none; flex: none; height: 40px; }
+.radio-slot.open { display: flex; justify-content: center; align-items: center; }
+.radio-slot-in { display: inline-block; width: var(--rbar-w); max-width: calc(100vw - 8px); height: 40px; }
+/* narrower screens: the docked bar gets its own slim row under the brand line (the header never squeezes the name or the buttons) */
+@media (max-width: 1760px) { .top { flex-wrap: wrap; row-gap: 4px; } .radio-slot.open { order: 10; flex: 1 0 100%; } }
+:root { --rbar-w: 560px; }
+.rbar { z-index: 70; display: flex; align-items: center; gap: 5px; width: var(--rbar-w); max-width: calc(100vw - 8px); height: 40px; padding: 0 6px 0 8px; box-sizing: border-box;
+  border-radius: 999px; color: #fff6d2; font-size: 0.82rem; touch-action: none;
+  background: linear-gradient(180deg, rgba(92, 38, 150, 0.95), rgba(34, 8, 64, 0.96)); border: 1.5px solid var(--gold-3);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 170, 0.35), 0 2px 0 var(--gold-5), 0 6px 14px rgba(0, 0, 0, 0.45); }
+.rbar.floating { box-shadow: inset 0 1px 0 rgba(255, 236, 170, 0.35), 0 2px 0 var(--gold-5), 0 16px 30px rgba(0, 0, 0, 0.55); }
+.rbar.dragging { opacity: 0.92; cursor: grabbing; transition: none; }
+.rbar select { min-width: 0; height: 28px; border-radius: 999px; border: 1px solid var(--gold-4); background: var(--gold-grad); color: var(--gold-ink); font-weight: 800; font-size: 0.78rem; padding: 0 6px; cursor: pointer; }
+.rbar-group { flex: 0 0 auto; max-width: 112px; }
+/* V5.0: AIR + the state read as one pill: [AIR][Karnataka] */
+.rbar-group:has(+ .rbar-state) { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; margin-right: -6px; padding-right: 2px; }
+.rbar-state { border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
+.rbar-station { flex: 0 1 auto; min-width: 110px; }
+.rbar-title { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.92; }
+.rbar-btn { flex: none; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--gold-4); cursor: pointer;
+  background: var(--gold-grad); color: var(--gold-ink); font-weight: 900; font-size: 0.85rem; line-height: 1; box-shadow: 0 1px 0 var(--gold-5); }
+.rbar-btn svg { width: 17px; height: 17px; }
+.rbar-move { cursor: grab; touch-action: none; font-size: 1.05rem; }
+.rbar-move:active { cursor: grabbing; }
+.rbar-x { background: rgba(255, 255, 255, 0.12); color: #fff1b8; border-color: rgba(240, 196, 69, 0.6); }
+.rbar-vol { flex: 0 0 64px; width: 64px; min-width: 0; accent-color: #f0c445; }
+/* MUTED: red and glowing - the button and the bar's edge (owner: "users may forget") */
+.rbar-mute.is-muted { background: radial-gradient(circle at 35% 30%, #ff8a80, #c62828 60%, #7f0000); color: #fff; border-color: #ffcdd2; animation: rbarRed 1.4s ease-in-out infinite; }
+.rbar.muted { border-color: #ff6b6b; }
+@keyframes rbarRed { 0%, 100% { box-shadow: 0 0 6px 1px rgba(255, 40, 40, 0.55); } 50% { box-shadow: 0 0 16px 5px rgba(255, 40, 40, 0.9); } }
+/* live sound bars (move only while sound plays) */
+.rbar-live { flex: none; display: inline-flex; align-items: flex-end; gap: 2px; width: 20px; height: 18px; padding: 2px; border-radius: 4px; background: #e03131; }
+.rbar-live i { flex: 1; height: 30%; border-radius: 1px; background: #fff; }
+.rbar-live.on i { animation: rbarEq 0.9s ease-in-out infinite; }
+.rbar-live.on i:nth-child(2) { animation-delay: -0.3s; } .rbar-live.on i:nth-child(3) { animation-delay: -0.6s; } .rbar-live.on i:nth-child(4) { animation-delay: -0.15s; }
+@keyframes rbarEq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+/* YouTube (only when the admin's links are YouTube): its official player must stay visible - it opens under the bar */
+.rbar .radio-player { position: absolute; top: calc(100% + 6px); right: 10px; width: 200px; height: 200px; border-radius: 10px; overflow: hidden; background: #000;
+  border: 2px solid var(--gold-3); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5); }
+.rbar .radio-player iframe { display: block; width: 200px; height: 200px; border: 0; }
+@media (prefers-reduced-motion: reduce) { .rbar-live.on i, .rbar-mute.is-muted { animation: none; } .rbar-live.on i { height: 70%; } }
+@media (max-width: 640px) { :root { --rbar-w: 340px; } .rbar-vol { display: none; } .rbar-station { max-width: 150px !important; } }

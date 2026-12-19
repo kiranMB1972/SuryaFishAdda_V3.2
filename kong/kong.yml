@@ -1,0 +1,53 @@
+# ==========================================================================================
+#  Kong gateway for Surya Fish Adda - DB-less (no Kong database), OPTIONAL.
+#  Use it only when the app is put on the internet. On the hotel PC the app runs without it.
+#
+#  Path:  customer -> Kong :8000 -> Spring Boot :8093 -> Camel routes (inside the same jar, no network hop)
+#  Kong is NEVER between Java and Camel. Start: Start_Kong.bat (needs Docker Desktop).
+# ==========================================================================================
+_format_version: "3.0"
+
+services:
+  - name: surya-fish-adda
+    url: http://host.docker.internal:8093
+    connect_timeout: 3000          # fail fast instead of stammering
+    write_timeout: 15000
+    read_timeout: 15000
+    retries: 1                     # one retry only; never a retry storm
+    routes:
+      # pages, menu, info, voice reader - light traffic
+      - name: app
+        paths: ["/"]
+        strip_path: false
+        preserve_host: true
+      # new customer orders - protect the kitchen from floods / pranks
+      - name: customer-orders
+        methods: ["POST"]
+        paths: ["/api/customer/orders"]
+        strip_path: false
+        preserve_host: true
+        plugins:
+          - name: rate-limiting
+            config: { minute: 20, hour: 200, policy: local, limit_by: ip }
+          - name: request-size-limiting
+            config: { allowed_payload_size: 64, size_unit: kilobytes }
+
+  # live updates (Server-Sent Events) for the counter / kitchen / delivery screens:
+  # its own service with a long read time and no buffering, so screens update instantly and never stutter
+  - name: surya-fish-adda-live
+    url: http://host.docker.internal:8093
+    connect_timeout: 3000
+    read_timeout: 3600000
+    write_timeout: 3600000
+    retries: 0
+    routes:
+      - name: live-stream
+        paths: ["/api/stream"]
+        strip_path: false
+        preserve_host: true
+        response_buffering: false
+        request_buffering: false
+
+plugins:
+  - name: request-size-limiting
+    config: { allowed_payload_size: 2, size_unit: megabytes }

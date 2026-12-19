@@ -1,0 +1,16 @@
+/* Feature: name-input */
+.name-input { margin: 10px 0; }
+.ni-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); margin-bottom: 4px; }
+.ni-modes { display: inline-flex; gap: 6px; }
+.ni-mode { min-width: 40px; height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--gold-3); cursor: pointer; font-weight: 800;
+  background: linear-gradient(180deg, #fff, var(--ivory-2)); color: var(--purple-ink); box-shadow: inset 0 1px 0 #fff, 0 2px 0 var(--gold-4); }
+.ni-mode.on { background: var(--gold-grad); color: var(--gold-ink); box-shadow: var(--gold-edge); }
+.ni-mode:active { transform: translateY(2px); }
+.name-input input { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; min-height: 44px; box-shadow: inset 0 2px 4px rgba(60, 20, 90, 0.08); }
+.name-input input:focus { border-color: var(--gold-3); outline: none; box-shadow: 0 0 0 3px rgba(240, 196, 69, 0.35); }
+.ni-board { margin-top: 8px; padding: 8px; border-radius: 12px; background: linear-gradient(180deg, var(--purple-2), var(--purple-1)); border: 1px solid var(--gold-3); box-shadow: 0 4px 0 var(--gold-5); }
+.ni-row { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-bottom: 4px; }
+.ni-row button { min-width: 34px; height: 36px; border-radius: 8px; border: 1px solid var(--gold-4); cursor: pointer; font-size: 1.1rem;
+  background: linear-gradient(180deg, #fff, var(--ivory-2)); color: var(--ink); box-shadow: 0 2px 0 var(--gold-5); }
+.ni-row button:active { transform: translateY(2px); box-shadow: none; }
+.ni-row .ni-wide { flex: 1; max-width: 140px; }

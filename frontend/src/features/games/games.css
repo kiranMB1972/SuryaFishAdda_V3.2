@@ -1,0 +1,86 @@
+.gm-btn { position: fixed; bottom: 14px; left: 14px; z-index: 40; background: linear-gradient(#3aa0ff, #1546c8); color: #fff; border: 1px solid #9fd8ff; border-radius: 999px; padding: 6px 14px; font-weight: 700; cursor: pointer; animation: gm-breathe 3.2s ease-in-out infinite; overflow: visible; }
+/* V6.0 hot option: blue glow + a small shiver every few seconds, the game pad spins, light-blue smoke rises. GPU-only (transform/opacity). */
+.gm-btn.gm-hot { animation: gm-glow 2.4s ease-in-out infinite, gm-shiver 4s linear infinite; }
+.gm-icon { display: inline-block; }
+.gm-hot .gm-icon { animation: gm-spin 3s linear infinite; }
+.gm-smoke { position: absolute; left: 50%; top: 0; width: 0; height: 0; pointer-events: none; }
+.gm-smoke i { position: absolute; left: -9px; top: -4px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle, rgba(170,225,255,.75), rgba(170,225,255,0) 70%); opacity: 0; animation: gm-smoke 3s ease-out infinite; }
+.gm-smoke i:nth-child(2) { animation-delay: 1s; left: -16px; }
+.gm-smoke i:nth-child(3) { animation-delay: 2s; left: -2px; }
+@keyframes gm-glow { 0%,100% { box-shadow: 0 0 6px 1px rgba(80,170,255,.55); } 50% { box-shadow: 0 0 20px 6px rgba(80,170,255,.95); } }
+@keyframes gm-shiver { 0%,86%,100% { transform: none; } 88% { transform: translateX(-2px) rotate(-2deg); } 90% { transform: translateX(2px) rotate(2deg); } 92% { transform: translateX(-2px) rotate(-1deg); } 94% { transform: translateX(1px) rotate(1deg); } }
+@keyframes gm-spin { to { transform: rotate(360deg); } }
+@keyframes gm-smoke { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(-34px) scale(1.8); } }
+.gm-btn.gm-rest { animation: none; opacity: .65; }
+@keyframes gm-breathe { 0%,100% { box-shadow: 0 0 4px 0 rgba(255,215,106,.35); transform: scale(1); } 50% { box-shadow: 0 0 16px 4px rgba(255,215,106,.85); transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .gm-btn, .gm-btn.gm-hot, .gm-hot .gm-icon, .gm-smoke i { animation: none; } }
+/* V6.0: the window is see-through (only a faint purple tinge) so the aquarium always stays in view; the buttons are semi-transparent gold */
+.gm-modal { position: fixed; inset: 0; z-index: 90; background: rgba(40,10,90,.14); display: grid; place-items: center; }
+.gm-card { position: relative; width: min(94vw, 760px); background: rgba(60,20,120,.30); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); color: #fff; border: 1px solid rgba(255,215,106,.75); border-radius: 16px; padding: 16px; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,.85); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+.gm-exit { display: block; margin: 0 0 10px auto; padding: 6px 16px; border-radius: 999px; border: 1px solid #ffd76a; background: #5a1fb0; color: #fff; font-weight: 700; cursor: pointer; }
+.gm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; max-height: 60vh; overflow: auto; }
+.gm-pick { display: block; width: 100%; margin: 0; padding: 14px; font-size: 1.1rem; border-radius: 12px; border: 1px solid rgba(255,236,170,.9); background: rgba(255,215,106,.74); color: #2a1250; font-weight: 800; cursor: pointer; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.gm-pick:hover, .gm-pick:focus-visible { background: rgba(255,215,106,.88); }
+.gm-pick.gm-new { background: linear-gradient(135deg, rgba(255,215,106,.7), rgba(120,200,255,.6)); }
+.gm-note { opacity: .85; }
+.gm-play { position: relative; }
+.gm-canvas { width: 100%; height: min(60vh, 420px); display: block; border-radius: 10px; background: #000; touch-action: none; }
+.gm-hud { position: absolute; top: 8px; left: 10px; font-weight: 700; text-shadow: 0 1px 3px #000; }
+.gm-over { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; background: rgba(0,0,0,.6); border-radius: 10px; }
+.gm-over button, .gm-pad button { font-size: 1.4rem; padding: 8px 22px; border-radius: 10px; border: 0; background: #ffd76a; cursor: pointer; }
+.gm-pad { display: flex; gap: 12px; justify-content: center; margin-top: 10px; }
+@media (max-width: 640px) { .gm-btn { bottom: 10px; left: 10px; padding: 5px 11px; } }
+
+/* V6.0 sound choice */
+.gm-sound { display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 0 0 10px; font-weight: 700; }
+.gm-sound button { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,215,106,.8); background: rgba(255,215,106,.25); color: #fff; font-weight: 700; cursor: pointer; }
+.gm-sound button.on { background: rgba(255,215,106,.9); color: #2a1250; }
+.gm-sound button:disabled { opacity: .45; cursor: not-allowed; }
+/* V6.0 driver-seat games get a taller view */
+.gm-view-cockpit .gm-canvas, .gm-view-bike .gm-canvas { height: min(66vh, 480px); }
+.gm-sound-tip { flex-basis: 100%; opacity: .85; font-weight: 600; }
+/* V6.0: the aquarium stays in view through the window, softly blurred so the game names stay easy to read (old Edge without blur: the tint alone) */
+/* V6.0 footer padding (Games was bottom-left) removed in V6.1: Games now lives in the top-right corner. */
+/* V6.0 game lock: no selecting / copying text or images inside the Games window */
+.gm-modal, .gm-modal * { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+/* V6.0: "Surya Fish Adda Games · <game>" over every running game */
+.gm-brand { position: absolute; top: 8px; right: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(20,6,45,.55); color: #ffe39a; font-weight: 800; font-size: .85rem; letter-spacing: .02em; pointer-events: none; text-shadow: 0 1px 2px #000; }
+
+/* V6.1: the Games button sits in the top-most panel, right beside "Hotel admin" (top-right corner); same blue glow, shiver, spin and smoke */
+.admin-col.has-games { display: flex; flex-direction: row; align-items: center; gap: 10px; max-width: none; }
+.admin-col.has-games .gm-btn { position: relative; bottom: auto; left: auto; top: auto; padding: 4px 12px; font-size: .9rem; line-height: 1.1; }
+.gm-voice { position: relative; display: flex; justify-content: center; margin: 0 0 18px; }
+@media (max-width: 640px) { .admin-col.has-games { flex-direction: column; align-items: flex-end; gap: 4px; } .admin-col.has-games .gm-btn { padding: 3px 9px; font-size: .78rem; } }
+/* V6.1: room for the top-right corner ("Hotel admin" + Games) so the header buttons never run under it on 1366 px laptops */
+@media (min-width: 641px) { .app:not(.staff-app) header.top { padding-right: 250px; } }   /* header.top: wins over styles.css (132px, V5.2) */
+
+/* ---- V7.0 Hell Fury (the hottest races) ---- */
+.gm-hell-title { margin: 16px 0 8px; color: #ffb36a; text-shadow: 0 0 12px rgba(255,90,20,.8), 0 1px 3px #000; }
+.gm-pick.gm-hell { background: linear-gradient(135deg, rgba(255,80,20,.85), rgba(255,200,60,.8)); color: #2a0800; border-color: #ffd27a;
+  box-shadow: 0 0 12px rgba(255,90,20,.55); animation: gm-heat 2.2s ease-in-out infinite; }
+.gm-pick.gm-hell:hover, .gm-pick.gm-hell:focus-visible { box-shadow: 0 0 22px rgba(255,120,40,.95); }
+@keyframes gm-heat { 0%,100% { box-shadow: 0 0 10px rgba(255,90,20,.5); } 50% { box-shadow: 0 0 20px rgba(255,150,40,.9); } }
+.gm-flash { position: absolute; left: 50%; top: 32%; transform: translate(-50%, -50%); font-size: clamp(1.8rem, 5vw, 3.4rem); font-weight: 900; color: #fff;
+  letter-spacing: .04em; text-shadow: 0 0 18px #ff6a1a, 0 0 4px #000, 0 3px 0 #a12a00; pointer-events: none; animation: gm-slam .9s ease-out forwards; white-space: nowrap; }
+.gm-flash-god { color: #ffe14d; text-shadow: 0 0 26px #ff2a00, 0 0 6px #000, 0 3px 0 #7a1200; }
+@keyframes gm-slam { 0% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; } 18% { transform: translate(-50%, -50%) scale(.92); opacity: 1; } 30% { transform: translate(-50%, -50%) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60%) scale(1); } }
+.gm-fury { position: absolute; right: 12px; top: 10px; padding: 3px 12px; border-radius: 999px; font-weight: 900; font-size: .85rem; color: #2a0800; background: #ffd27a; pointer-events: none; }
+.gm-fury-blazing, .gm-fury-inferno { background: linear-gradient(90deg, #ff4a14, #ffd23a); color: #fff; text-shadow: 0 1px 2px #000; }
+.gm-karaoke { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5; padding: 6px 16px; border-radius: 999px; font-weight: 800;
+  background: rgba(10,4,30,.72); color: #fff; white-space: nowrap; max-width: 92%; overflow: hidden; pointer-events: none; }
+.gm-karaoke span { display: inline-block; margin-left: 6px; color: rgba(255,255,255,.35); animation: gm-kara .35s ease-out forwards; }
+@keyframes gm-kara { to { color: #ffe14d; text-shadow: 0 0 10px rgba(255,210,60,.9); transform: translateY(-1px); } }
+@media (prefers-reduced-motion: reduce) { .gm-pick.gm-hell, .gm-flash, .gm-karaoke span { animation: none; } }
+
+/* V7.1: the menu now has three sections - it scrolls inside the window on a 768 px laptop; the first grid is shorter so the Hell Fury and Grand Prix sections show */
+.gm-menu { max-height: 90vh; overflow-y: auto; overflow-x: hidden; padding-right: 4px; }
+.gm-menu .gm-grid { max-height: 28vh; }
+.gm-menu .gm-hell-grid { max-height: none; }
+.gm-gp-title { color: #9fe8ff; }
+.gm-gp { background: linear-gradient(#1f9bd8, #0c4f9a) !important; border-color: #bfeaff !important; }
+
+/* V7.1 Grand Prix LIVE: cover shown while the race runs in its own window */
+.gm-race-cover { position: fixed; inset: 0; z-index: 10050; background: rgba(5, 10, 22, .94); display: flex; align-items: center; justify-content: center; }
+.gm-race-card { text-align: center; color: #e8f4ff; padding: 28px 34px; border: 2px solid #bfeaff; border-radius: 16px; background: linear-gradient(#10263f, #08121f); max-width: 92vw; }
+.gm-race-ico { font-size: 54px; line-height: 1; }
+.gm-race-back { margin-top: 12px; padding: 12px 22px; font-size: 18px; font-weight: 700; border-radius: 12px; border: 2px solid #bfeaff; color: #fff; cursor: pointer; background: linear-gradient(#1f9bd8, #0c4f9a); }

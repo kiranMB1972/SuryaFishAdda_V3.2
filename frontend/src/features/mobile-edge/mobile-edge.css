@@ -1,0 +1,14 @@
+/* Feature: mobile-edge (V4) - the Open-in-Edge screen for phones: purple + gold, like the app. */
+.medge { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 28px 22px; text-align: center; color: #fff6dc; background: radial-gradient(circle at 50% 20%, #5b1f8f, #2a0a47 70%); font-family: inherit; }
+.medge h1 { margin: 0; font-size: 2.1rem; color: #ffd66b; text-shadow: 0 2px 0 #8a5a00, 0 4px 10px rgba(0,0,0,.45); }
+.medge p { margin: 0; max-width: 26rem; font-size: 1.05rem; line-height: 1.45; }
+.medge-logo { width: 84px; height: auto; opacity: .95; }
+.medge-cta { display: inline-block; margin-top: 6px; padding: 16px 28px; border-radius: 16px; font-size: 1.2rem; font-weight: 700; color: #3b2300;
+  text-decoration: none; background: linear-gradient(#ffe48a, #f2b51c 55%, #c98a00); box-shadow: 0 5px 0 #8a5a00, 0 10px 22px rgba(0,0,0,.4); }
+.medge-cta:active { transform: translateY(3px); box-shadow: 0 2px 0 #8a5a00, 0 5px 12px rgba(0,0,0,.4); }
+.medge-store { color: #ffd66b; font-weight: 600; }
+.medge-small { font-size: .9rem !important; opacity: .85; }
+.medge-skip { margin-top: 10px; background: none; border: 0; color: #e9d9ff; text-decoration: underline; font-size: .95rem; }
+.medge-wait { opacity: .7; }
+.medge-powered { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: .85rem; opacity: .9; }

@@ -1,0 +1,51 @@
+/* Feature: voice-pick V6.1 - the mic orb (no text: colour + motion say it all) and the "heard" confetti flash. GPU-only animations. */
+.vh-wrap { position: relative; display: inline-flex; align-items: center; margin-left: 6px; }
+.vh-orb { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); cursor: pointer; display: grid; place-items: center;
+  color: #fff; background: radial-gradient(circle at 35% 30%, #9a9aa8, #4a4a58); box-shadow: 0 3px 10px rgba(0,0,0,.35); padding: 0; }
+.vh-orb svg { width: 22px; height: 22px; position: relative; z-index: 2; }
+.vh-ring { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid transparent; pointer-events: none; }
+.vh-bars { position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; height: 10px; align-items: flex-end; }
+.vh-bars i { width: 3px; height: 3px; border-radius: 2px; background: #7cff9a; opacity: 0; }
+/* listening: green, rings ripple outward, bars dance */
+.vh-on { background: radial-gradient(circle at 35% 30%, #4dffa0, #0f9a52); }
+.vh-on .vh-ring { border-color: rgba(77,255,160,.8); animation: vhRipple 2.1s ease-out infinite; }
+.vh-on .vh-r2 { animation-delay: .7s; } .vh-on .vh-r3 { animation-delay: 1.4s; }
+.vh-on .vh-bars i { opacity: 1; animation: vhBar .9s ease-in-out infinite; }
+.vh-on .vh-bars i:nth-child(2) { animation-delay: .15s; } .vh-on .vh-bars i:nth-child(3) { animation-delay: .3s; } .vh-on .vh-bars i:nth-child(4) { animation-delay: .45s; } .vh-on .vh-bars i:nth-child(5) { animation-delay: .6s; }
+/* the app is talking: amber, still (it waits for you) */
+.vh-talk { background: radial-gradient(circle at 35% 30%, #ffd76a, #c98a10); }
+.vh-talk .vh-ring { border-color: rgba(255,215,106,.6); animation: vhBreath 1.6s ease-in-out infinite; }
+/* mic blocked: red with a slash */
+.vh-blocked { background: radial-gradient(circle at 35% 30%, #ff7b7b, #b31d1d); }
+.vh-blocked::after { content: ''; position: absolute; width: 30px; height: 3px; background: #fff; transform: rotate(-45deg); border-radius: 2px; z-index: 3; }
+/* Edge wants one tap before it may speak: the orb bounces */
+.vh-tap { animation: vhBounce 1.1s ease-in-out infinite; }
+@keyframes vhRipple { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes vhBreath { 0%,100% { transform: scale(1); opacity: .5; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes vhBar { 0%,100% { height: 3px; } 50% { height: 10px; } }
+@keyframes vhBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+/* heard flash */
+.vh-flash { position: absolute; left: 50%; top: -14px; transform: translate(-50%, -100%); z-index: 60; pointer-events: none; white-space: nowrap;
+  animation: vhFlash 2.2s ease-out forwards; }
+.vh-flash-text { display: inline-block; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 1.25rem; color: #2a1250;
+  background: linear-gradient(#fff3c4, #ffd76a); border: 2px solid #fff; box-shadow: 0 6px 22px rgba(0,0,0,.35), 0 0 18px rgba(255,215,106,.8); }
+.vh-flash-bad .vh-flash-text { background: linear-gradient(#ffe4e4, #ffb0b0); }
+.vh-confetti { position: absolute; left: 50%; top: 50%; }
+.vh-confetti i { position: absolute; width: 8px; height: 8px; border-radius: 2px; background: var(--c); animation: vhBurst 1.2s ease-out forwards; transform: rotate(var(--a)) translateY(0); }
+@keyframes vhBurst { 0% { transform: rotate(var(--a)) translateY(0) scale(1); opacity: 1; } 100% { transform: rotate(var(--a)) translateY(-70px) scale(.6); opacity: 0; } }
+@keyframes vhFlash { 0% { opacity: 0; transform: translate(-50%, -80%) scale(.7); } 12% { opacity: 1; transform: translate(-50%, -100%) scale(1.06); } 20% { transform: translate(-50%, -100%) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -125%); } }
+@media (prefers-reduced-motion: reduce) { .vh-orb, .vh-ring, .vh-bars i, .vh-flash, .vh-confetti i { animation: none !important; } }
+/* V6.1: the orb grows and glows with your REAL voice level (--lvl 0..1); bars jump with it */
+.vh-on { transform: scale(calc(1 + var(--lvl, 0) * 0.18)); box-shadow: 0 3px 10px rgba(0,0,0,.35), 0 0 calc(6px + var(--lvl, 0) * 26px) rgba(77,255,160,.9); transition: transform .08s linear; }
+.vh-hears .vh-bars i { animation-duration: .35s; background: #fff; }
+/* the live pill: "8093 is listening!" / "8093 hears: ..." / "8093 is speaking" */
+.vh-pill { position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis;
+  padding: 5px 12px 5px 26px; border-radius: 999px; font-size: .82rem; font-weight: 800; color: #063d22;
+  background: rgba(124,255,170,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23063d22' d='M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2Z'/%3E%3C/svg%3E") 8px 50% / 14px no-repeat;
+  box-shadow: 0 2px 10px rgba(0,0,0,.3); animation: vhPill 2.4s ease-in-out infinite; z-index: 5; pointer-events: none; }
+.vh-pill-hear { background-color: rgba(255,255,255,.96); animation: none; }
+.vh-pill-talk { background-color: rgba(255,215,106,.95); color: #3a2400; animation: none; }
+.vh-pill-off { background-color: rgba(255,170,170,.95); color: #5a0a0a; animation: none; }
+@keyframes vhPill { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
+.vh-flash-text small { display: block; font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: 1px; }
+@media (max-width: 900px) { .vh-pill { left: auto; right: 0; top: calc(100% + 8px); transform: none; } }

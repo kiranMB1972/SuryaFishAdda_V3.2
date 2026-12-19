@@ -1,0 +1,15 @@
+{
+ "note": "SHA-256 of the speech system files as released in V7.1 (the owner's tested version). Changed on purpose only when the owner asks - then update this file in the same release.",
+ "files": {
+  "lib/voice.js": "6b4851a9f60646652722328fd3e00441d1823085ee493a3eb43fb36026077951",
+  "vendor/speech.js": "fdfee9f73c4c194a6570caa04493bc239b7f35441bab91f40a7e0f583209dd3c",
+  "features/voice-pick/words.js": "12fee5d90b47b9c8396fdca19cccb8b92b5827c869a09359767cfaf70ca8f7b6",
+  "features/voice-pick/bargeIn.js": "991cc42bde7e4d231ef995554c6d86d53eb547925797c9beb112110710911fb3",
+  "features/voice-pick/listener.js": "c3c2047ec0e262d458c573f747d8fa8094d0442cde94f373e0fd4d9c85398d76",
+  "features/voice-pick/brain.js": "d791e37191188cd19db054d60c07a7a82d8d5e86eb3e8f6bf5ff084b3f637e39",
+  "features/voice-pick/host.js": "f2e6cf0041bc375726bc4022ecf8ade8928baeb93cfff94a71da71e2d7b4072a",
+  "features/voice-pick/micLevel.js": "e3bd466b9b946a3236676b2130930e4d85a91f97bb55aa7d236c212dc7919b45",
+  "features/pronounce/pronounce.js": "a7a6b51dd78f61a1bdfa7b73f83505d3bebe62fe3de6f86b556c06f3b640f848",
+  "features/narration-mute/state.js": "2e04ca20f8ea11d4f82ff64e5036a876b7a52edc2cc2857dd04c5e33b30c7684"
+ }
+}

@@ -1,0 +1,5 @@
+/* V5.2: language dropdown, English accent and name-typing buttons in the header strip of the order screen */
+.top-tools .order-strip { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.top-tools .order-strip .order-lang { padding: 0; margin: 0; max-width: none; justify-content: flex-start; flex-wrap: nowrap; }
+.top-tools .order-strip .order-lang .intl { max-width: 190px; padding: 4px 8px; font-size: .85rem; }
+.ni-modes.in-head { display: inline-flex; gap: 4px; }

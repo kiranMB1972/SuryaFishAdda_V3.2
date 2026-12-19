@@ -1,0 +1,10 @@
+target/
+data/
+logs/
+reports/
+frontend/node_modules/
+*.log
+secrets.properties
+.idea/
+*.iml
+Run Anomolies/

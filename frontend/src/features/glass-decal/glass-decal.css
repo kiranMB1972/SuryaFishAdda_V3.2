@@ -1,0 +1,29 @@
+/* Feature: glass-decal (V3.0) - the "Choose your language" board becomes a TRANSPARENT 3D sticker spread flat on the aquarium glass.
+   Owner, Dec 11 2026: "Make the Choose your language panel transparent and more of a 3D transparent sticker pasted / spread over the
+   aquarium glass, rather than a 3D panel nailed to the glass."
+   So: clear vinyl (the fish swim visibly behind it), NO lift-off shadows, NO thick white frame, NO tilt that looks hung up. What stays 3D:
+   the glossy light band across the vinyl, a fine raised die-cut edge, and the printed colour chips. A tiny, see-through corner curl
+   shows it is a sticker. No backdrop blur (it would cost an old PC on every aquarium frame). Loaded LAST in main.jsx: it only overrides. */
+.home-lang { border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 24px; padding: 12px 14px 14px;
+  background:
+    linear-gradient(135deg, rgba(31, 162, 201, 0.16) 0%, rgba(106, 63, 208, 0.12) 34%, rgba(194, 56, 156, 0.12) 66%, rgba(242, 131, 58, 0.15) 100%);
+  transform: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18),            /* the clear vinyl's inner edge */
+    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.18),   /* raised die-cut edge: lit top, shaded bottom */
+    0 1px 1px rgba(0, 0, 0, 0.22); }                                 /* flat ON the glass: only a hair-thin contact shadow */
+.home-lang:hover { transform: none; }
+/* the light band of glossy vinyl (diagonal, as the aquarium light falls on the glass) */
+.home-lang::before { z-index: -1; left: 0; right: 0; top: 0; height: 100%; border-radius: 22px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.10) 22%, rgba(255, 255, 255, 0) 38%,
+    rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.08) 82%, rgba(255, 255, 255, 0) 92%); }
+/* a small see-through corner curl (a sticker, not a board) */
+.home-lang::after { right: -1px; bottom: -1px; width: 26px; height: 26px; border-radius: 0 0 22px 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0) 49%, rgba(255, 255, 255, 0.55) 51%, rgba(255, 255, 255, 0.28) 70%, rgba(200, 200, 220, 0.35) 100%);
+  box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.18); }
+.home-lang h2 { color: #ffffff; text-shadow: 0 1px 0 rgba(42, 8, 72, 0.9), 0 0 8px rgba(0, 0, 0, 0.55); }
+/* printed chips: colourful, a touch see-through, slim print-relief (no big drop) */
+.home-lang .lang { opacity: 0.9; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 1px 1px rgba(0, 0, 0, 0.25); border-color: rgba(255, 255, 255, 0.6); }
+.home-lang .lang:hover, .home-lang .lang.on { opacity: 1; }
+.home-lang .lang:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 0 rgba(0, 0, 0, 0); }
+.home-lang .lang.on { box-shadow: var(--gold-edge), 0 0 0 2px rgba(255, 255, 255, 0.8), 0 0 14px rgba(255, 226, 122, 0.85); }
+.home-lang .cta { border: 1.5px solid rgba(255, 255, 255, 0.7); box-shadow: var(--gold-edge), 0 2px 4px rgba(0, 0, 0, 0.3); }

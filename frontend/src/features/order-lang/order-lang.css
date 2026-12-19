@@ -1,0 +1,3 @@
+/* Feature: order-lang - the language dropdown at the top of the order screen */
+.order-lang { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 1180px; margin: 0 auto; padding: 10px 16px 0; }
+.order-lang .intl { max-width: 260px; }

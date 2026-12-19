@@ -1,0 +1,12 @@
+/* Feature: title-3d (V2.1) - the big "Surya Fish Adda" heading and the address in solid gold 3D letters, half a millimetre thick (about 2 px).
+   Markup:  <h1 class="t3d" data-text="Surya Fish Adda"><span>Surya Fish Adda</span></h1>
+   The front face is the gold gradient (the <span>); the thickness is a copy of the text behind it (::before) pushed 1 px and 2 px down-right
+   in darker gold. Remove this one file to get the V2.0 look back. */
+.t3d { position: relative; display: block; }
+.t3d > span { position: relative; z-index: 1; display: block; color: #f0c445;
+  background: linear-gradient(180deg, #fffbe6 0%, #fbe39a 28%, #f0c445 50%, #d4a017 62%, #fbe39a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.t3d::before { content: attr(data-text); position: absolute; left: 0; top: 0; right: 0; z-index: 0; pointer-events: none; color: #8a6205; -webkit-text-fill-color: #8a6205;
+  text-shadow: 1px 1px 0 #a97c06, 2px 2px 0 #7a5803, 2px 3px 2px rgba(0, 0, 0, 0.55), 3px 6px 10px rgba(0, 0, 0, 0.4); }
+.home-title.t3d { filter: none; }                       /* the V2.0 drop-shadow stack is replaced by the real thickness */
+.home-address.t3d { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.01em; color: #f0c445; text-shadow: none; }
+.home-address.t3d::before { text-shadow: 1px 1px 0 #a97c06, 2px 2px 0 #7a5803, 2px 3px 2px rgba(0, 0, 0, 0.5); }

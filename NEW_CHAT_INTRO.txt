@@ -1,0 +1,62 @@
+SURYA FISH ADDA - PROJECT INTRO FOR A NEW CLAUDE CHAT  (read this first, then look at the zip)
+=====================================================================================================
+Owner: WebNine Technology, Kollegal (developer: the user; ~20 years IT). Client: Surya Fish Adda (hotel, Kollegal). Current version: V7.1.0
+How to use: the user posts the project ZIP in a new chat. Read this file, then README.md ("What is new in V6.0", then V5.x) and HELPME.md.
+
+1. WHAT IT IS
+ - Online + counter fish-menu ordering web app. Customers order, get a token, pay by UPI QR (optional Rs 1 test first), see a bill PDF. Hotel admin runs the counter.
+ - 12 spoken languages (kn ta te ml hi ur ar fa sa tcy kok en) + 4 international (es fr it pt). Everything on screen, incl. header words, follows the chosen language.
+ - Runs on port 8093 (the user sometimes writes 8089 by habit). Edge-first; ONE browser tab per window only. Offline-capable (H2) or Aiven MySQL. Render (Docker) when hosted.
+2. STACK
+ - Java 21, Spring Boot 3.4.5, Camel (timer/seda/bean), Spring AI (Ollama), JPA ddl-auto=update, Maven wrapper. React + Vite front end (frontend/), built into src/main/resources/static.
+ - Tests: ./mvnw -q -B test (JUnit) and, in frontend/, npm run test:features (node:test) and npm run build.
+3. THE USER'S ONLY SCRIPTS: Build_all.bat (runs BuildAllJUNIT.bat) and Run_All.bat (runs RunAllJUNIT.bat). Everything else is called from those two. Setup_Twilio.bat is a one-time helper.
+4. STANDING RULES (never break)
+ - No enums in new Java (Strings, static interface methods, streams/lambdas). Each feature = own package/module + JUnit + README. Log through ProcessLog.info/warn/error(JAVA, action, detail).
+ - Notices ONLY in the top-right panels. "Powered by WebNine" on every screen. Warnings are not written to the Run Anomolies files; errors/exceptions/updates are.
+ - Plan first (90% planning, 10% building); ask questions before big features; use the most lightweight option; warn if the project is getting over-crowded.
+ - Don't change working logic, only enhance. Performance is mandatory; extras (games, animations) must be off or paused during the 6-10 PM rush and never slow the app.
+ - NEVER put secrets in source, properties, zip or memory. All keys come from env vars or %USERPROFILE%\SuryaFishAdda\secrets.properties. ProcessLog redacts secrets.
+ - Before releasing a zip, say what is new; the user asks for versions like V5.1 as the "yield".
+5. KEY MODULES (src/main/java/com/webnine/suryafishadda/...)
+ - v41/dispatch: guaranteed SMS/e-mail outbox (dispatch_outbox) + Camel timer (3 s) with channel failover. Order: android, whatsapp, msg91, fast2sms, shell, email, twilio (Twilio last, ends TWILIO_UNTIL).
+ - SmsService.send is the single SMS entry. v5/welcome: one welcome SMS to the registered number (+918217740188) on first start.
+ - v4/retest + v5/instantpay: the Rs 1 UPI test. Customer claims; confirmed by (a) the owner phone forwarding the bank "credited Rs 1" SMS to POST /api/v5/bank-sms (X-Bank-Key), or (b) a signed one-tap Approve link SMSed to both owners (Pradeep +919986100110, Suryakanth +919845674576).
+ - v4/bill (bill PDF), v42/locator + v42/doorstep (customer location from the customer's own device GPS, drag-the-pin, door-step confirmation), v30/radiodial (AIR / devotional radio, Radio Browser directory, HLS).
+ - Front end features/: radio-bar, devotional-radio, radio-air, learn-lang (Spanish/French embedded; other languages = a link to a free YouTube search that opens in a new tab), locator, doorstep, games (lazy three.js, 3 small games), header-words, retest, ...
+6. SMS / MESSAGING FACTS
+ - Twilio is a TRIAL: sends only to verified numbers (+918217740188, +917892513864, +918762240139, +919986100110); about 45 days; India needs DLT. It is only a last resort.
+ - WhatsApp = Meta Cloud API (WHATSAPP_PHONE_ID, WHATSAPP_TOKEN, and WHATSAPP_TEMPLATE for business-started messages). No free unofficial WhatsApp from the backend.
+ - "shell" channel runs scripts/notify.sh|cmd (user-owned) - a light hook for curl/mailx.
+ - Hotel Android phone SMS gateway (ANDROID_SMS_URL/AUTH) is the free way to send Indian SMS from the hotel's own SIM.
+7. KNOWN LIMITS (be honest about them)
+ - Claude's sandbox cannot reach Twilio, radio streams or radio-browser.info: live behaviour (radio, SMS, UPI, real phone) is untested by Claude. Ask the user for Errors.log lines.
+ - AIR Bangalore/Chennai stream addresses are not hard-coded; the admin can paste addresses in Admin > AIR & songs.
+ - A website cannot find a person from a phone number; location = the customer's own device with permission.
+8. HOW TO WORK WITH THIS USER: short plain replies, state what changed and what is untested; ask before heavy changes; send the zip with ONE root folder (SuryaFishAdda_V<ver>), excluding target, node_modules, .git; scan for leaked Twilio ids before sending.
+
+9. V6.0 (Dec 18 2026) - new modules: v6/tabs (one live tab per PC in any browser; Stop/Run_All tell old tabs to close), v6/voicepick (settings fishadda.voice-pick.* + log;
+   listening is in the browser: features/voice-pick), v6/addressedit ("No, change it" pauses the countdown, 2 min per typing signal, 15 min cap), features/device-sense,
+   games: F1 Grand Prix + Superbike Ride (driver-seat view, live Web Audio engine sound, HD/Normal/Off), 5-second hang watchdog, Esc/Backspace/Enter/Back/"Exit" leave;
+   aquarium: sharp label layer + non-see-saw governor + jellyfish/seahorses; to-top in header (top band); Games button blue/glow/shiver/spin/smoke;
+   scripts/Sound_Driver_Update.ps1 (Windows Update sound driver only, after Y + admin Yes); AIR Chennai (Tamil Nadu) always offered (AirSongsRules.ALWAYS_SHOWN).
+   V6.0 also: v6/gamelock (engine chunk sfa-play-*.js only with a ticket cookie; frame-ancestors self), SHOWN game names on screen (originals kept in DEFS).
+   Not testable in Claude's sandbox: Edge listening, autoplay policy effect on speech, Windows Update, live radio, real phones.
+
+10. V6.1 (Dec 18 2026): voice host (features/voice-pick: VoiceHost.jsx, host.js, brain.js, micLevel.js) - Home always listens, Sobhana speaks the guide,
+    "8093 is listening / hears / is speaking" pill + live-level orb, "8093 HEARD" confetti flash, Hey Surya / world languages not-yet / prices / menu / hours / who made you;
+    Games button in the top-right corner beside Hotel admin; race sound rebuilt (features/games/raceAudio.js, combustion-pulse engine, crash, screech);
+    Sobhana = default English host voice (lib/voice.js enAccent 'sobhana', key fishadda.enAccent.v61), deeper; Kannada = Sapna tuned the same way.
+    REQUESTS_CHECKLIST.md holds every owner request + open questions (mobile voice: Chrome / server speech-to-text / React Native).
+
+11. V7.0 (Dec 18 2026): six Hell Fury driver-seat games (gameRules.js hellTick: lanes 3-5, cutters, oncoming, gaps, rocks, near miss, nitro; hellScene.js:
+    Kenney CC0 GLB models + three.js bloom/RGB-shift/vignette, glow auto-off on slow PCs); kitAudio.js = howler.js + REAL CC0 recordings (synth removed);
+    v7/gamedirector (fury from past scores); games only on the hotel's own network (fishadda.games.internet=false, GameLockRules.localNetwork);
+    game kit under assets/sfa-play-kit (locked); karaoke captions in Games; footer signature "claude.ai enhanced" (gold text, shiver; V7.3: small blue flame instead of gold smoke).
+    Waiting on the owner: HD F1 / superbike recordings (freesound login / Mixkit download).
+
+12. V7.1 (Dec 18 2026 night): voice barge-in (features/voice-pick/bargeIn.js: listens while the welcome speaks, echo guard on lib/voice.js spokenText, switch lock 1.2 s), Sobhana narrates "Switching to <language>." (Home.jsx switchNote), "Reconnecting voice..." instead of a false offline text (listener.js), layered smooth engine sound (games/kitAudio.js enginePlan: body + deep + scream layers, loops re-cut with 0.3 s cross-fade), two flagship games gp1 'Pole Position 3D' and gpb 'Apex Hunter 3D' (gameRules.js gp:true, hellScene HELL_LOOK gp1/gpb, km/h + gear in label()), games menu scrolls (gm-menu). Open: real F1/superbike HD WAVs from the owner; phone voice approach.
+
+13. V7.3 (Dec 19 2026): Tap to start always shown on Home (Home.jsx tapIntro + first-gesture start); welcome text never waits for a voice (switch note time-boxed 2.2 s, reading pause when a voice fails); features/mic-ready/micCheck.js + NoMicSticker (no microphone = red flashing sticker, VoiceHost does not listen); features/rec-voice/silence.js (silent recording warning); Back button removed from App.jsx; Razorpay TEST line and "I paid Rs 1" removed, Rs 1 test registers on open and is deducted from the final bill (UpiPay.jsx, retest.js text); blue flame under the signature (Footer.jsx + styles.css). OWNER RULE: the speech system (lib/voice.js, vendor/speech.js, voice-pick words/bargeIn/listener/brain/host/micLevel, pronounce, narration-mute/state) must never be altered unless he asks - features/speech-guard tests it in every version.
+14. V8.0 (Dec 19 2026): sound first - features/audio-ready (speaker primary, microphone optional, HardwareSticker), voice-model notices removed (run log only), Check_Audio.bat/.ps1 called from Build_all/Run_All (read-only), features/access-parity tests. Speech files untouched (speech-guard).
+15. V8.1: Games window lists only live online races (RACES/RACE_KEYS in onlineRace.js); recorder refuses a share with no sound (rec-voice/plan.js wouldBeSilent). Speech files untouched.

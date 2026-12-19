@@ -1,0 +1,2 @@
+.back-btn { margin-left: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--gold-2, #d4a62a); background: rgba(0,0,0,.25); color: var(--gold-1, #ffd76a); font-weight: 700; cursor: pointer; }
+.back-btn:hover { background: rgba(255,215,106,.18); }

@@ -1,0 +1,13 @@
+Surya Fish Adda V7.0 - game kit (all free for commercial use; none of these files may be fetched outside the app: game lock, v6/gamelock)
+
+3D models (CC0)  - Kenney, "Starter Kit Racing" https://github.com/KenneyNL/Starter-Kit-Racing
+                   vehicle-truck-red.glb, vehicle-truck-yellow.glb, vehicle-motorcycle.glb, decoration-forest.glb, Textures/colormap.png
+car_engine_loop.ogg - "car engine.mp3" by modman34, freesound #512558, CC0 (real recording, car engine while driving); a 1.8 s steady
+                   stretch cut and cross-faded into a seamless loop. Mirror: https://github.com/egore/openstreetmap-racer (sounds/)
+bike_engine_loop.ogg - Kenney "engine-motorcycle.ogg", Starter Kit Racing, CC0; trimmed + looped
+tyre_chirp.ogg   - "Chrysler LHS tire squeal 02" by audible-edge, freesound #71737, CC0 (real 1996 Chrysler LHS); mirror as above
+tyre_skid.ogg    - skid by Landeplage, Kenney Starter Kit Racing, CC0
+impact.ogg       - Kenney "impact.ogg", Starter Kit Racing, CC0
+
+Waiting for the owner's HD downloads (freesound login): F1 V8 #150338 (CC0), F1 Fuji #41855 (CC0), Long Beach pass-by #235261 (CC0),
+and Mixkit sports-bike engines (Mixkit licence). They replace car_engine_loop / bike_engine_loop when they arrive.

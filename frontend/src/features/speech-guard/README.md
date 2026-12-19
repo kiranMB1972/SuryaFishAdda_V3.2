@@ -1,0 +1,2 @@
+# speech-guard (V7.3)
+Owner rule (Dec 19 2026): the speech system is the hottest voice instance of the application and must not be altered unless he asks. `speech-baseline.json` holds the SHA-256 of the V7.1 speech files; `speechGuard.test.mjs` fails if any of them changes and checks that Sobhana (English + Malayalam), Indian / Philippine English only, the fallback watchdog and the welcome's use of the engine are still in place. Run in every release: `npm run test:features`. To change speech on purpose, update the baseline in the same release and say so in README.md.

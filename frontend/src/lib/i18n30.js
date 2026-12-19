@@ -1,0 +1,83 @@
+// V3.0 words. Kept apart from i18n.js (one feature = its own file); i18n.js merges them in one hook-up line.
+// 1) New V3.0 words in every language: recorder voice notices, radio mute / move / channel groups, the red "voice is muted" pill.
+// 2) OWN: words that must name the CHOSEN language itself, even where a language borrows its neighbour's words.
+//    Owner bug, Dec 11 2026: Konkani / Tulu chosen -> "ಕನ್ನಡ ಆಯ್ಕೆಯಾಗಿದೆ" (Kannada selected). Now each says its own name.
+// First version: please let a native speaker check it.
+
+const w = (recTabVoice, recTickSystem, recMuted, radioMute, radioUnmute, radioMove, radioDock, radioDev, radioAll, radioWorld, radioStation, voiceMuted) =>
+  ({ recTabVoice, recTickSystem, recMuted, radioMute, radioUnmute, radioMove, radioDock, radioDev, radioAll, radioWorld, radioStation, voiceMuted });
+
+export const EXTRA_30 = {
+  en: w('A browser tab was shared: Edge voices are not part of a tab\'s sound, so the microphone is recording the voice from the speakers. For the clearest voice, choose "Entire screen" and tick "Share system audio".',
+    '"Share system audio" was not ticked, so the microphone is recording the voice from the speakers.',
+    'The voice is muted, so it cannot be recorded. Tap the red speaker to turn it on.',
+    'Mute the radio', 'Unmute the radio', 'Hold and drag to move the radio anywhere', 'Put the radio back at the top', 'Devotional', 'All stations', 'International', 'Station',
+    'Voice is muted - tap to turn it on'),
+  kn: w('ಬ್ರೌಸರ್ ಟ್ಯಾಬ್ ಹಂಚಲಾಗಿದೆ: Edge ಧ್ವನಿಗಳು ಟ್ಯಾಬ್ ಶಬ್ದದಲ್ಲಿ ಇರುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಮೈಕ್ರೊಫೋನ್ ಸ್ಪೀಕರ್‌ನ ಧ್ವನಿಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದೆ. ಸ್ಪಷ್ಟ ಧ್ವನಿಗಾಗಿ "Entire screen" ಆಯ್ಕೆಮಾಡಿ "Share system audio" ಗುರುತಿಸಿ.',
+    '"Share system audio" ಗುರುತಿಸಿಲ್ಲ, ಆದ್ದರಿಂದ ಮೈಕ್ರೊಫೋನ್ ಸ್ಪೀಕರ್‌ನ ಧ್ವನಿಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದೆ.',
+    'ಧ್ವನಿ ಮ್ಯೂಟ್ ಆಗಿದೆ, ಅದು ರೆಕಾರ್ಡ್ ಆಗುವುದಿಲ್ಲ. ಆನ್ ಮಾಡಲು ಕೆಂಪು ಸ್ಪೀಕರ್ ಒತ್ತಿ.',
+    'ರೇಡಿಯೋ ಮ್ಯೂಟ್ ಮಾಡಿ', 'ರೇಡಿಯೋ ಧ್ವನಿ ಆನ್ ಮಾಡಿ', 'ರೇಡಿಯೋವನ್ನು ಎಲ್ಲಿಗೆ ಬೇಕಾದರೂ ಎಳೆದು ಇಡಿ', 'ರೇಡಿಯೋವನ್ನು ಮೇಲೆ ಮರಳಿ ಇಡಿ', 'ಭಕ್ತಿ', 'ಎಲ್ಲ ಕೇಂದ್ರಗಳು', 'ಅಂತರರಾಷ್ಟ್ರೀಯ', 'ಕೇಂದ್ರ',
+    'ಧ್ವನಿ ಮ್ಯೂಟ್ ಆಗಿದೆ - ಆನ್ ಮಾಡಲು ಒತ್ತಿ'),
+  ta: w('உலாவி தாவல் பகிரப்பட்டது: Edge குரல்கள் தாவலின் ஒலியில் இருக்காது, எனவே மைக்ரோஃபோன் ஸ்பீக்கர் குரலைப் பதிவு செய்கிறது. தெளிவான குரலுக்கு "Entire screen" தேர்ந்தெடுத்து "Share system audio" டிக் செய்யுங்கள்.',
+    '"Share system audio" டிக் செய்யப்படவில்லை, எனவே மைக்ரோஃபோன் ஸ்பீக்கர் குரலைப் பதிவு செய்கிறது.',
+    'குரல் முடக்கப்பட்டுள்ளது, அதைப் பதிவு செய்ய முடியாது. இயக்க சிவப்பு ஸ்பீக்கரைத் தட்டுங்கள்.',
+    'ரேடியோவை முடக்கு', 'ரேடியோ ஒலியை இயக்கு', 'ரேடியோவை எங்கும் இழுத்து வையுங்கள்', 'ரேடியோவை மேலே திரும்ப வை', 'பக்தி', 'அனைத்து நிலையங்கள்', 'சர்வதேசம்', 'நிலையம்',
+    'குரல் முடக்கப்பட்டுள்ளது - இயக்க தட்டுங்கள்'),
+  te: w('బ్రౌజర్ ట్యాబ్ షేర్ చేశారు: Edge గొంతులు ట్యాబ్ శబ్దంలో ఉండవు, కాబట్టి మైక్రోఫోన్ స్పీకర్ గొంతును రికార్డ్ చేస్తోంది. స్పష్టమైన గొంతు కోసం "Entire screen" ఎంచుకుని "Share system audio" టిక్ చేయండి.',
+    '"Share system audio" టిక్ చేయలేదు, కాబట్టి మైక్రోఫోన్ స్పీకర్ గొంతును రికార్డ్ చేస్తోంది.',
+    'గొంతు మ్యూట్‌లో ఉంది, అది రికార్డ్ కాదు. ఆన్ చేయడానికి ఎరుపు స్పీకర్ నొక్కండి.',
+    'రేడియో మ్యూట్ చేయండి', 'రేడియో శబ్దం ఆన్ చేయండి', 'రేడియోను ఎక్కడికైనా లాగి పెట్టండి', 'రేడియోను పైకి తిరిగి పెట్టండి', 'భక్తి', 'అన్ని స్టేషన్లు', 'అంతర్జాతీయ', 'స్టేషన్',
+    'గొంతు మ్యూట్‌లో ఉంది - ఆన్ చేయడానికి నొక్కండి'),
+  ml: w('ബ്രൗസർ ടാബ് പങ്കിട്ടു: Edge ശബ്ദങ്ങൾ ടാബിന്റെ ശബ്ദത്തിൽ ഇല്ല, അതിനാൽ മൈക്രോഫോൺ സ്പീക്കറിലെ ശബ്ദം റെക്കോർഡ് ചെയ്യുന്നു. വ്യക്തമായ ശബ്ദത്തിന് "Entire screen" തിരഞ്ഞെടുത്ത് "Share system audio" ടിക്ക് ചെയ്യുക.',
+    '"Share system audio" ടിക്ക് ചെയ്തിട്ടില്ല, അതിനാൽ മൈക്രോഫോൺ സ്പീക്കറിലെ ശബ്ദം റെക്കോർഡ് ചെയ്യുന്നു.',
+    'ശബ്ദം മ്യൂട്ട് ആണ്, അത് റെക്കോർഡ് ആകില്ല. ഓണാക്കാൻ ചുവന്ന സ്പീക്കർ അമർത്തുക.',
+    'റേഡിയോ മ്യൂട്ട് ചെയ്യുക', 'റേഡിയോ ശബ്ദം ഓണാക്കുക', 'റേഡിയോ എവിടേക്കും വലിച്ചു വയ്ക്കുക', 'റേഡിയോ മുകളിൽ തിരികെ വയ്ക്കുക', 'ഭക്തി', 'എല്ലാ സ്റ്റേഷനുകളും', 'അന്താരാഷ്ട്രം', 'സ്റ്റേഷൻ',
+    'ശബ്ദം മ്യൂട്ട് ആണ് - ഓണാക്കാൻ അമർത്തുക'),
+  hi: w('ब्राउज़र टैब शेयर किया गया: Edge की आवाज़ें टैब की ध्वनि में नहीं होतीं, इसलिए माइक्रोफ़ोन स्पीकर की आवाज़ रिकॉर्ड कर रहा है। साफ़ आवाज़ के लिए "पूरी स्क्रीन" चुनें और "सिस्टम ऑडियो शेयर करें" पर टिक करें।',
+    '"सिस्टम ऑडियो शेयर करें" पर टिक नहीं था, इसलिए माइक्रोफ़ोन स्पीकर की आवाज़ रिकॉर्ड कर रहा है।',
+    'आवाज़ म्यूट है, इसलिए रिकॉर्ड नहीं होगी। चालू करने के लिए लाल स्पीकर दबाएँ।',
+    'रेडियो म्यूट करें', 'रेडियो की आवाज़ चालू करें', 'रेडियो को कहीं भी खींचकर रखें', 'रेडियो को ऊपर वापस रखें', 'भक्ति', 'सभी स्टेशन', 'अंतरराष्ट्रीय', 'स्टेशन',
+    'आवाज़ म्यूट है - चालू करने के लिए दबाएँ'),
+  ur: w('براؤزر ٹیب شیئر کیا گیا: Edge کی آوازیں ٹیب کی آواز میں نہیں ہوتیں، اس لیے مائیکروفون اسپیکر کی آواز ریکارڈ کر رہا ہے۔ صاف آواز کے لیے "Entire screen" چنیں اور "Share system audio" پر نشان لگائیں۔',
+    '"Share system audio" پر نشان نہیں تھا، اس لیے مائیکروفون اسپیکر کی آواز ریکارڈ کر رہا ہے۔',
+    'آواز بند ہے، اس لیے ریکارڈ نہیں ہوگی۔ چلانے کے لیے سرخ اسپیکر دبائیں۔',
+    'ریڈیو خاموش کریں', 'ریڈیو کی آواز چلائیں', 'ریڈیو کو کہیں بھی کھینچ کر رکھیں', 'ریڈیو کو اوپر واپس رکھیں', 'عقیدت', 'تمام اسٹیشن', 'بین الاقوامی', 'اسٹیشن',
+    'آواز بند ہے - چلانے کے لیے دبائیں'),
+  ar: w('تمت مشاركة علامة تبويب: أصوات Edge ليست ضمن صوت علامة التبويب، لذلك يسجّل الميكروفون الصوت من السماعات. لأوضح صوت اختر "Entire screen" وفعّل "Share system audio".',
+    'لم يتم تفعيل "Share system audio"، لذلك يسجّل الميكروفون الصوت من السماعات.',
+    'الصوت مكتوم فلا يمكن تسجيله. اضغط السماعة الحمراء لتشغيله.',
+    'كتم الراديو', 'تشغيل صوت الراديو', 'اسحب الراديو إلى أي مكان', 'أعد الراديو إلى الأعلى', 'روحاني', 'كل المحطات', 'دولي', 'المحطة',
+    'الصوت مكتوم - اضغط لتشغيله'),
+  fa: w('یک زبانه به اشتراک گذاشته شد: صداهای Edge در صدای زبانه نیستند، پس میکروفون صدای بلندگو را ضبط می‌کند. برای صدای واضح "Entire screen" را انتخاب و "Share system audio" را تیک بزنید.',
+    '"Share system audio" تیک نخورده بود، پس میکروفون صدای بلندگو را ضبط می‌کند.',
+    'صدا بی‌صداست و ضبط نمی‌شود. برای روشن کردن، بلندگوی قرمز را بزنید.',
+    'بی‌صدا کردن رادیو', 'روشن کردن صدای رادیو', 'رادیو را به هر جا بکشید', 'رادیو را به بالا برگردانید', 'معنوی', 'همه ایستگاه‌ها', 'بین‌المللی', 'ایستگاه',
+    'صدا بی‌صداست - برای روشن کردن بزنید'),
+  es: w('Se compartió una pestaña: las voces de Edge no forman parte del sonido de una pestaña, así que el micrófono graba la voz de los altavoces. Para la voz más clara, elija "Toda la pantalla" y marque "Compartir audio del sistema".',
+    'No se marcó "Compartir audio del sistema", así que el micrófono graba la voz de los altavoces.',
+    'La voz está silenciada y no se puede grabar. Toque el altavoz rojo para activarla.',
+    'Silenciar la radio', 'Activar el sonido de la radio', 'Mantenga pulsado y arrastre la radio a cualquier lugar', 'Volver a poner la radio arriba', 'Devocional', 'Todas las emisoras', 'Internacional', 'Emisora',
+    'La voz está silenciada - toque para activarla'),
+  fr: w('Un onglet a été partagé : les voix d’Edge ne font pas partie du son d’un onglet, le micro enregistre donc la voix des haut-parleurs. Pour une voix plus nette, choisissez « Écran entier » et cochez « Partager l’audio du système ».',
+    '« Partager l’audio du système » n’était pas coché, le micro enregistre donc la voix des haut-parleurs.',
+    'La voix est coupée et ne peut pas être enregistrée. Touchez le haut-parleur rouge pour la rétablir.',
+    'Couper la radio', 'Rétablir le son de la radio', 'Maintenez et faites glisser la radio où vous voulez', 'Remettre la radio en haut', 'Dévotion', 'Toutes les stations', 'International', 'Station',
+    'La voix est coupée - touchez pour la rétablir'),
+  it: w('È stata condivisa una scheda: le voci di Edge non fanno parte del suono di una scheda, quindi il microfono registra la voce dagli altoparlanti. Per la voce più chiara scegli «Schermo intero» e spunta «Condividi audio di sistema».',
+    '«Condividi audio di sistema» non era spuntato, quindi il microfono registra la voce dagli altoparlanti.',
+    'La voce è disattivata e non può essere registrata. Tocca l’altoparlante rosso per riattivarla.',
+    'Silenzia la radio', 'Riattiva l’audio della radio', 'Tieni premuto e trascina la radio dove vuoi', 'Rimetti la radio in alto', 'Devozionale', 'Tutte le stazioni', 'Internazionale', 'Stazione',
+    'La voce è disattivata - tocca per riattivarla'),
+  pt: w('Uma aba foi compartilhada: as vozes do Edge não fazem parte do som de uma aba, então o microfone grava a voz dos alto-falantes. Para a voz mais clara, escolha "Tela inteira" e marque "Compartilhar áudio do sistema".',
+    '"Compartilhar áudio do sistema" não foi marcado, então o microfone grava a voz dos alto-falantes.',
+    'A voz está sem som e não pode ser gravada. Toque no alto-falante vermelho para ligá-la.',
+    'Silenciar o rádio', 'Ligar o som do rádio', 'Segure e arraste o rádio para qualquer lugar', 'Pôr o rádio de volta no topo', 'Devocional', 'Todas as estações', 'Internacional', 'Estação',
+    'A voz está sem som - toque para ligar'),
+};
+
+/** Words that name the chosen language itself: looked up FIRST, before a language borrows its neighbour's words. */
+export const OWN_30 = {
+  tcy: { langSwitched: 'ತುಳು ಆಯ್ಕೆಯಾಗಿದೆ.' },
+  kok: { langSwitched: 'ಕೊಂಕಣಿ ಆಯ್ಕೆಯಾಗಿದೆ.' },
+  sa: { langSwitched: 'संस्कृतम् चुनी गई।' },
+};

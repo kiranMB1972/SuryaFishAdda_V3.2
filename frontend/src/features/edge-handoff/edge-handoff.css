@@ -1,0 +1,4 @@
+.handoff { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; color: #f3e8ff; padding: 24px; }
+.handoff h1 { margin: 0; font-size: 2.6rem; color: var(--gold-1); }
+.handoff p { font-size: 1.2rem; margin: 0; }
+.handoff .link { color: var(--gold-1); }

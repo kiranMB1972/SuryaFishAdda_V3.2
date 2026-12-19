@@ -1,0 +1,4 @@
+/* Feature: device-sense (V6.0) - small size fixes per device kind (html.dev-phone / dev-tablet / dev-laptop / dev-desktop). */
+html.dev-phone, html.dev-tablet { -webkit-tap-highlight-color: transparent; }
+html.dev-tablet .lang-grid .lang { min-height: 54px; }
+html.dev-tablet .gm-pick, html.dev-phone .gm-pick { padding: 16px 10px; }

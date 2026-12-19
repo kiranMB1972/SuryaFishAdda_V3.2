@@ -1,0 +1,36 @@
+/* Feature: home-layout (V2.1) - the first screen: title block on one side; on the other a small hovering "Tap to start" button above a
+   see-through, compact "Choose your language" board. Loaded AFTER styles.css / theme3d.css (main.jsx) so it only adds to them. */
+.home { grid-template-columns: 1.25fr 1fr; align-items: start; min-height: 0; padding: 12px 24px; gap: 28px; }
+.home-side { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+
+/* small gold 3D button that hovers and glows, waiting to be tapped */
+.start.start-mini { position: relative; isolation: isolate; align-self: center; gap: 10px; padding: 5px 22px 5px 6px; font-size: 1.05rem; border-radius: 999px;
+  box-shadow: var(--gold-edge); animation: startHover 2.8s ease-in-out infinite; }
+.start.start-mini::before { content: ""; position: absolute; inset: -14px -22px; z-index: -1; border-radius: 999px; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255, 224, 130, 0.75) 0%, rgba(240, 196, 69, 0.35) 45%, rgba(240, 196, 69, 0) 72%); animation: startGlow 2.8s ease-in-out infinite; }
+.start.start-mini .start-fish { width: 40px; height: 40px; }
+.start.start-mini .start-fish svg { width: 28px; height: 14px; }
+.start.start-mini:hover { filter: brightness(1.08); }
+.start.start-mini:active { animation: none; transform: translateY(3px); }
+@keyframes startHover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes startGlow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+/* the language board: see-through, so the fish are seen swimming behind the buttons */
+.home-lang { padding: 10px 14px 12px; background: rgba(34, 8, 64, 0.1); border: 2px solid var(--gold-3); border-radius: 18px;
+  box-shadow: inset 0 0 0 1px rgba(255, 236, 170, 0.3), 0 2px 0 var(--gold-4), 0 4px 0 var(--gold-5), 0 14px 26px rgba(0, 0, 0, 0.4); }
+.home-lang::before, .home-lang::after { top: 7px; width: 8px; height: 8px; }
+.home-lang h2 { margin: 0 0 6px; font-size: 1.15rem; color: #fff1b8; text-shadow: 0 1px 0 #000, 0 2px 0 rgba(0, 0, 0, 0.5), 0 0 10px rgba(0, 0, 0, 0.7); }
+.home-lang .lang-grid { gap: 6px 8px; margin-bottom: 10px; }
+/* every button is 1 mm (3.8 px) smaller on each side than in V2.0: 7.6 px less tall and 7.6 px less wide */
+.home-lang .lang { min-height: 42.4px; padding: 6px 8px; margin: 0 3.8px; font-size: 1.05rem; font-weight: 700; color: #fff6d2; border-radius: 11px;
+  background: linear-gradient(180deg, rgba(92, 42, 140, 0.62) 0%, rgba(34, 9, 64, 0.82) 100%); border: 1px solid rgba(240, 196, 69, 0.85);
+  text-shadow: 0 1px 0 #000, 0 0 8px rgba(0, 0, 0, 0.8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 0 rgba(90, 60, 0, 0.7), 0 5px 8px rgba(0, 0, 0, 0.3); }
+.home-lang .lang:hover { filter: brightness(1.18); }
+.home-lang .lang:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 rgba(0, 0, 0, 0); }
+.home-lang .lang.on { background: var(--gold-grad); color: var(--gold-ink); border-color: var(--gold-4); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7); box-shadow: var(--gold-edge); }
+.home-lang .cta { min-height: 44px; padding: 8px 18px; font-size: 1.05rem; }
+
+/* the welcome text: typed lines */
+.home-hero .welcome { margin-top: 6px; }
+@media (max-width: 860px) { .home { grid-template-columns: 1fr; padding: 10px 12px; } .home-side { order: -1; } }
+@media (prefers-reduced-motion: reduce) { .start.start-mini, .start.start-mini::before { animation: none; } }

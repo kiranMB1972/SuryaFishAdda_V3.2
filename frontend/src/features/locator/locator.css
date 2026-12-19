@@ -1,0 +1,24 @@
+.loc-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(20, 8, 42, .72); border: 1px solid rgba(255, 215, 120, .5); color: #fff; font-size: .8rem; white-space: nowrap; }
+.loc-pin { color: inherit; text-decoration: none; }
+.loc-exact { border-color: #4be39a; } .loc-rough { border-color: #f0a24a; }
+.loc-again, .loc-stop { border: 0; border-radius: 999px; cursor: pointer; font-weight: 700; }
+.loc-again { background: transparent; color: #ffd778; font-size: 1rem; padding: 0 4px; }
+.loc-stop { background: #e23b3b; color: #fff; padding: 3px 10px; animation: loc-pulse 1.2s ease-in-out infinite; }
+.loc-moving { border-color: #e23b3b; }
+@keyframes loc-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(226, 59, 59, .6); } 50% { box-shadow: 0 0 0 7px rgba(226, 59, 59, 0); } }
+html.is-phone .loc-chip { font-size: .72rem; padding: 3px 7px; }
+@media (prefers-reduced-motion: reduce) { .loc-stop { animation: none; } }
+.pinmap { min-height: 340px; z-index: 0; } .deliverymap { min-height: 320px; margin-bottom: 12px; z-index: 0; }
+.pinmap-hint { margin: 6px 0 0; }
+.loc-div { background: transparent; border: 0; }
+.loc-bubble { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #ffd778; color: #2a1250; font-weight: 800; box-shadow: 0 2px 6px rgba(0, 0, 0, .5); }
+.loc-bubble > * , .loc-bubble { font-size: 14px; }
+.loc-you .loc-bubble { background: #4be39a; animation: loc-breathe 2.4s ease-in-out infinite; }
+.loc-hotel .loc-bubble { background: #6ec8ff; } .loc-order .loc-bubble { background: #ffd778; }
+@keyframes loc-breathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(75, 227, 154, .6); } 50% { box-shadow: 0 0 0 10px rgba(75, 227, 154, 0); } }
+@media (prefers-reduced-motion: reduce) { .loc-you .loc-bubble { animation: none; } }
+.locmap-back { position: fixed; inset: 0; z-index: 200; background: rgba(8, 2, 20, .6); display: grid; place-items: center; }
+.locmap { width: min(560px, 94vw); background: #1d0a3a; border: 1.5px solid #ffd778; border-radius: 14px; padding: 10px; color: #fff; }
+.locmap-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.locmap .pinmap { min-height: 320px; } .locmap-g { display: inline-block; margin-top: 8px; color: #ffd778; }
+button.loc-pin { background: transparent; border: 0; color: inherit; cursor: pointer; font: inherit; padding: 0; }

@@ -1,0 +1,22 @@
+/* Feature: header-clock (V3.0) - the compass + time-stamp + radio switch moved from the first screen to the TOP HEADER, beside Home,
+   on every customer screen. Owner, Dec 11 2026: "Move the Compass, TimeStamp, Radio panel over to the top, beside the Home button.
+   Its shivering behaviour is necessary." Compact (fits the one-line header) and it SHIVERS: a short shake every few seconds and the
+   compass needle quivers like a real one. Transform-only animations (the graphics card does them: no cost on old PCs). */
+.top .brand { flex-wrap: nowrap; }
+.top .brand-name, .top .brand-place, .topnav a, .admin-col a { white-space: nowrap; }
+.top .clock-panel { margin: 0; padding: 3px 6px 3px 4px; gap: 7px; border-radius: 14px; animation: hcShiver 5.2s linear infinite; transform-origin: center; }
+.top .clock-panel:hover, .top .clock-panel:focus-within { animation-play-state: paused; }
+.top .compass { width: 38px; height: 38px; }
+.top .clock-time { font-size: 1.02rem; }
+.top .clock-date { font-size: 0.7rem; white-space: nowrap; }
+.top .radio-btn { width: 36px; height: 36px; }
+.top .radio-btn svg { width: 17px; height: 17px; }
+.top .radio-onoff { font-size: 0.5rem; }
+@keyframes hcShiver { 0%, 84%, 100% { transform: translateX(0) rotate(0); } 86% { transform: translateX(1.5px) rotate(0.6deg); } 88% { transform: translateX(-1.5px) rotate(-0.6deg); }
+  90% { transform: translateX(1.5px) rotate(0.4deg); } 92% { transform: translateX(-1px) rotate(-0.3deg); } 94% { transform: translateX(0.5px) rotate(0.1deg); } }
+/* the needle quivers on top of its slow sway (a real compass needle never sits dead still) */
+.compass .needle-quiver { transform-origin: 32px 32px; animation: needleQuiver 0.9s ease-in-out infinite; }
+@keyframes needleQuiver { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(1.6deg); } 45% { transform: rotate(-1.2deg); } 70% { transform: rotate(0.8deg); } 85% { transform: rotate(-0.5deg); } }
+@media (prefers-reduced-motion: reduce) { .top .clock-panel, .compass .needle-quiver { animation: none; } }
+@media (max-width: 1100px) { .top .clock-date { display: none; } }
+@media (max-width: 640px) { .top .clock-panel { gap: 4px; } .top .compass { width: 30px; height: 30px; } .top .clock-time { font-size: 0.85rem; } }

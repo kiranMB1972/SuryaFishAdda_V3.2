@@ -1,0 +1,21 @@
+/* Feature: glass-menu (V2.1) - the menu and the bill lie on the glass of the one big aquarium.
+   Plan: the menu is a pane of smoked purple glass (see-through, so the fish keep swimming behind the dish names); each dish is a clear strip with a gold
+   hairline; the picked dish glows gold; the bill is frosted ivory glass (nearly solid, because people type in it). No blur filter is used on purpose:
+   blurring a moving picture every frame would slow old PCs. */
+.order .menu-list { background: linear-gradient(180deg, rgba(48, 14, 88, 0.52), rgba(22, 5, 44, 0.62)); border: 1.5px solid rgba(240, 196, 69, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(255, 236, 170, 0.12), 0 12px 30px rgba(8, 0, 20, 0.45); position: relative; }
+.order .menu-list::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;                     /* the reflection across the glass */
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 28%, rgba(255, 255, 255, 0) 45%); }
+.order .dish { border-bottom: 1px solid rgba(240, 196, 69, 0.28); position: relative; }
+.order .dish-name { color: #fff6d2; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.75), 0 2px 3px rgba(0, 0, 0, 0.55); }
+.order .dish-name small { color: #d9c7ee; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
+.order .dish-price { color: #fbe39a; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.75), 0 2px 3px rgba(0, 0, 0, 0.5); }
+.order .dish.picked { background: linear-gradient(90deg, rgba(240, 196, 69, 0.3), rgba(240, 196, 69, 0.12)); box-shadow: inset 4px 0 0 var(--gold-2); }
+.order .stepper b { color: #fff6d2; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.7); }
+.order .cart.card { background: linear-gradient(180deg, rgba(255, 255, 255, 0.93), rgba(251, 244, 220, 0.93)); }
+.order .mine.card, .token .card { background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(251, 244, 220, 0.95)); }
+/* the header and footer are glass too, so the water shows at the edges */
+.top { background: linear-gradient(180deg, rgba(58, 15, 99, 0.92) 0%, rgba(44, 10, 77, 0.9) 55%, rgba(27, 5, 48, 0.9) 100%); }
+.footer { background: linear-gradient(180deg, rgba(44, 10, 77, 0.88), rgba(27, 5, 48, 0.92)); }
+.app { position: relative; z-index: 1; }
+.app.staff-app .top { background: linear-gradient(180deg, #3a0f63 0%, var(--purple-1) 55%, var(--purple-0) 100%); }

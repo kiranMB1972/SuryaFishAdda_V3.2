@@ -1,0 +1,17 @@
+/* Feature: voice-doctor - small header link + dialog (dark blue card, gold headings) */
+.vdoc-btn { cursor: pointer; padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; border: 1px solid var(--gold-4); background: rgba(14, 58, 102, 0.85); color: #fff1b8; }
+.vdoc-btn.vdoc-attn { animation: vdocGlow 1.8s ease-in-out infinite; }
+@keyframes vdocGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); } 50% { box-shadow: 0 0 12px 3px rgba(255, 215, 0, 0.75); } }
+.vdoc { position: fixed; top: 70px; right: 16px; width: min(560px, 94vw); max-height: 80vh; overflow: auto; z-index: 99998; background: #0e3a66; color: #fff; border: 2px solid #ffd700; border-radius: 10px; padding: 12px 14px; font-size: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55); }
+.vdoc button { margin: 4px 6px 4px 0; padding: 4px 12px; cursor: pointer; }
+.vdoc-head { font-size: 16px; margin-bottom: 4px; }
+.vdoc-small { font-size: 13px; margin: 2px 0; }
+.vdoc-line { display: flex; gap: 8px; align-items: center; margin: 2px 0; }
+.vdoc-line > span:first-child { width: 150px; }
+.vdoc-st { flex: 1; font-size: 13px; }
+.vdoc-ok { color: #9be39b; } .vdoc-bad { color: #ff9d9d; }
+.vdoc-todo { margin-top: 10px; font-weight: 700; color: #ffd700; }
+.vdoc-card { margin: 6px 0; padding: 6px 8px; border-left: 4px solid #7ec8ff; background: rgba(255, 255, 255, 0.07); }
+.vdoc-card.vdoc-error { border-color: #ff6b6b; } .vdoc-card.vdoc-warn { border-color: #ffb347; }
+.vdoc-t { font-weight: 600; }
+.vdoc a { color: #ffd700; margin-right: 12px; }

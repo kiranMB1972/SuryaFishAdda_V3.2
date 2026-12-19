@@ -1,0 +1,4 @@
+.door-ask { width: 100%; margin: 10px 0; animation: door-glow 1.8s ease-in-out infinite; }
+.door-ok { text-align: center; color: #4be39a; font-weight: 700; margin: 8px 0; }
+@keyframes door-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 120, .65); } 50% { box-shadow: 0 0 0 12px rgba(255, 215, 120, 0); } }
+@media (prefers-reduced-motion: reduce) { .door-ask { animation: none; } }

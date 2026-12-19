@@ -1,0 +1,10 @@
+/* V3.0: bubble under "Record screen + voice" (the header sits at the very top, so it opens downwards, over the page). Shown only after a successful save. */
+.rec-wrap { position: relative; display: inline-flex; }
+.rec-hint { position: absolute; top: calc(100% + 10px); right: 0; z-index: 90; width: 290px; padding: 10px 12px; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(180deg, #fff, var(--ivory-2, #f6efdc)); color: var(--ink, #2a1a05); border: 1px solid var(--gold-3, #d9a82b);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); font-size: 0.9rem; line-height: 1.35; font-weight: 600; animation: recHintIn 0.25s ease-out; }
+.rec-hint::before { content: ''; position: absolute; top: -7px; right: 28px; width: 12px; height: 12px; transform: rotate(45deg);
+  background: #fff; border-left: 1px solid var(--gold-3, #d9a82b); border-top: 1px solid var(--gold-3, #d9a82b); }
+.rec-hint b { color: #1d7a3a; }
+@keyframes recHintIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) { .rec-wrap { display: none; } }

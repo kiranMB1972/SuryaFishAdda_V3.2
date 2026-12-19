@@ -1,0 +1,11 @@
+/* Feature: confetti-notices */
+.panel.panel-pop { animation: panelPop 0.36s ease-in forwards; pointer-events: none; }
+@keyframes panelPop { 0% { transform: scale(1); opacity: 1; } 35% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(0.82); opacity: 0; } }
+.confetti { position: fixed; z-index: 80; width: 0; height: 0; pointer-events: none; }
+.confetti i { position: absolute; left: 0; top: 0; opacity: 0; animation: confettiFly 1s cubic-bezier(0.15, 0.7, 0.3, 1) forwards; }
+@keyframes confettiFly {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .panel.panel-pop, .confetti { display: none; } }

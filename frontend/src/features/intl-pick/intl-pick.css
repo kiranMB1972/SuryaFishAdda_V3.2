@@ -1,0 +1,12 @@
+/* Feature: intl-pick (V2.4) - one small gold pill drop-down beside "Choose your language"; gently breathes and shivers (CSS only) */
+.intl-pick2 { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 8px; border-radius: 999px; background: var(--gold-grad);
+  border: 1px solid var(--gold-4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 0 var(--gold-5), 0 4px 8px rgba(0, 0, 0, 0.35);
+  animation: ipBreath 2.6s ease-in-out infinite, ipShiver 4.4s linear infinite; transform-origin: center; white-space: nowrap; }
+.intl-pick2:hover, .intl-pick2:focus-within { animation-play-state: paused; filter: brightness(1.06); }
+.intl-globe { font-size: 0.95rem; line-height: 1; }
+.intl-pick2 select { border: 0; background: transparent; color: var(--gold-ink); font: inherit; font-weight: 800; font-size: 0.85rem; padding: 3px 2px; cursor: pointer; max-width: 150px; }
+.intl-pick2 select:focus-visible { outline: 2px solid #fff1b8; border-radius: 6px; }
+.intl-pick2 option { color: #2c0a4d; background: #fff8e6; }
+@keyframes ipBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes ipShiver { 0%, 86%, 100% { margin-left: 0; } 88% { margin-left: 2px; } 90% { margin-left: -2px; } 92% { margin-left: 2px; } 94% { margin-left: -1px; } 96% { margin-left: 1px; } }
+@media (prefers-reduced-motion: reduce) { .intl-pick2 { animation: none; } }
